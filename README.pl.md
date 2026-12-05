@@ -2,6 +2,8 @@
 
 [Read in English](README.md) · **Polski** · [Español](README.es.md) · [Português (Brasil)](README.pt-br.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-cn.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Kiswahili](README.sw.md) · [isiZulu](README.zu.md)
 
+**[Galeria: sześć przykładowych wykresów](CHARTS.pl.md)**
+
 Języki dobraliśmy z myślą o szerokim gronie odbiorców, inspirując się G20. Nie jest to oficjalna lista języków G20.
 
 **No position is a position.**  
