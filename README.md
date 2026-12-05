@@ -1,222 +1,222 @@
-# NUMFECT | Co rynek zdążył już wycenić?
+# NUMFECT | What has the market already priced in?
 
-**No position is a position.**  
-**Brak pozycji to też pozycja.**
+**English** · [Czytaj po polsku](README.pl.md)
 
-**English summary.** NUMFECT is a prototype for testing decisions without risking real money. This public guide explains what we follow across crypto, FX and less-followed markets, what we count as evidence, and why we compare action with doing nothing. All numerical examples below are fictional. No source code, execution rules or private test results are included.
+**No position is a position.**
 
-**Streszczenie po polsku.** NUMFECT to prototyp do testowania decyzji bez ryzykowania prawdziwych pieniędzy. Ten publiczny przewodnik pokazuje, co obserwujemy w krypto, na Forexie i na mniej śledzonych rynkach, co uznajemy za dowód i dlaczego porównujemy działanie z brakiem pozycji. Wszystkie przykłady liczbowe są fikcyjne. Nie ujawniamy kodu, reguł wykonania ani prywatnych wyników.
+NUMFECT is a prototype for testing decisions without risking real money. This public guide explains what we follow in crypto, FX and less-followed markets, what we count as evidence, and why we compare taking a position with staying out. All numerical examples below are fictional. This guide contains no source code, execution rules, or private test results.
 
-**Czas lektury: około 30 minut razem z przykładami i krótkimi ćwiczeniami.**
+**Reading time: about 30 minutes, including the examples and short exercises.**
 
-1. [Co budujemy i gdzie jesteśmy](#1-co-budujemy-i-gdzie-jesteśmy)
-2. [Mapa obserwacji](#2-mapa-obserwacji)
-3. [Co było wiadomo w chwili decyzji](#3-co-było-wiadomo-w-chwili-decyzji)
-4. [Czy jeden rynek wyprzedza drugi](#4-czy-jeden-rynek-wyprzedza-drugi)
-5. [Co zostaje po kosztach](#5-co-zostaje-po-kosztach)
-6. [Kiedy brak pozycji ma sens](#6-kiedy-brak-pozycji-ma-sens)
-7. [Jak odróżniamy ciekawy wynik od dowodu](#7-jak-odróżniamy-ciekawy-wynik-od-dowodu)
-8. [Trzy publiczne studia przypadku](#8-trzy-publiczne-studia-przypadku)
-9. [Co zobaczysz w raportach](#9-co-zobaczysz-w-raportach)
-10. [Słownik i źródła](#10-słownik-i-źródła)
+1. [What we are building and where we stand](#1-what-we-are-building-and-where-we-stand)
+2. [What we follow](#2-what-we-follow)
+3. [What was known when the decision was made](#3-what-was-known-when-the-decision-was-made)
+4. [Does one market lead another](#4-does-one-market-lead-another)
+5. [What is left after costs](#5-what-is-left-after-costs)
+6. [When staying out makes sense](#6-when-staying-out-makes-sense)
+7. [How we distinguish an interesting result from evidence](#7-how-we-distinguish-an-interesting-result-from-evidence)
+8. [Three public case studies](#8-three-public-case-studies)
+9. [What you will see in our reports](#9-what-you-will-see-in-our-reports)
+10. [Glossary and sources](#10-glossary-and-sources)
 
-## 1. Co budujemy i gdzie jesteśmy
+## 1. What we are building and where we stand
 
-Wyobraź sobie, że otwierasz wykres wieczorem. Widać, gdzie cena spadła, gdzie odbiła i gdzie „wystarczyło” kupić. To prawda o wykresie, ale jeszcze nie prawda o decyzji. Rano nie znałeś dalszego ciągu. W chwili, gdy zobaczyłeś zmianę, rynek mógł już uwzględnić większość informacji. Cena na ekranie mogła wyglądać lepiej niż cena, po której dałoby się kupić. A gdybyś wszedł, nie miałbyś pewności, czy warto czekać, czy wyjść.
+Imagine opening a chart in the evening. You can see where the price fell, where it bounced, and where you “just had to buy.” That is a true description of the chart, but not of the decision. In the morning, you did not know what would happen next. By the time you saw the change, the market might already have priced in most of the information. The price on the screen might have looked better than the price you could actually buy at. And if you had entered, you would not have known for sure whether to wait or get out.
 
-NUMFECT powstaje po to, żeby móc wrócić właśnie do tego momentu. Chcemy zobaczyć, jakie informacje były wtedy dostępne, jaka decyzja z nich wynikała, co mogło uniemożliwić wykonanie i jaki wynik zostałby po rozliczeniu kosztów. Użytkownik powinien móc zrozumieć różnicę między „system widział możliwość”, „symulator otworzył pozycję” i „na tej pozycji został zysk”. Dziś te trzy zdania zbyt łatwo zlewają się w jedno.
+NUMFECT is meant to take us back to that moment. We want to see what information was available then, what decision it supported, what might have prevented execution, and what would have been left after costs. A user should be able to tell the difference between “the system spotted a possible opportunity,” “the simulator opened a position,” and “the position made money.” Those three statements are easy to confuse.
 
-Na razie zaczynamy od krypto i trybu **PAPER**, czyli symulacji na wirtualnych pieniądzach. Prototyp przeszedł kontrolowany cykl zakupu, sprzedaży i rozliczenia prowizji. W osobnej próbie nie otworzył pozycji na rynkach, których ta wersja nie obsługiwała. To dwa różne osiągnięcia techniczne: poprawne rozliczenie i poprawna odmowa. Żadne z nich nie mówi, że strategia jest rentowna. Nie prowadzimy w tym przewodniku handlu na żywo, nie publikujemy sygnałów i nie obiecujemy wyniku.
+For now, we are starting with crypto in **paper trading**, meaning simulation with virtual money. The prototype completed a controlled cycle of buying, selling, and accounting for fees. In a separate test, it did not open positions in markets that version could not handle. These are different technical achievements: correct settlement and a correct refusal to trade. Neither establishes that the strategy is profitable. This guide does not offer live trading, publish signals, or promise returns.
 
-Docelowy produkt ma pomagać także wtedy, gdy strategia się nie sprawdza. Jeśli odpowiedź brzmi „na tym wykresie było ładnie, ale po kosztach reguła przegrywa”, badanie nie było stratą czasu. Pozwoliło porzucić pomysł bez ryzykowania pieniędzy. To również powód, dla którego nie chcemy mierzyć postępu wyłącznie liczbą nowych wskaźników, automatyzacji czy transakcji.
+The eventual product should be useful even when a strategy fails. If the answer is “it looked good on the chart, but the rule loses after costs,” the test has still done its job. It let us drop an idea without losing real money. That is also why we do not want to measure progress solely by counting new indicators, automations, or trades.
 
-Rozróżniamy trzy stopnie: **obserwacja** opisuje, co się stało; **test** sprawdza jedno wyjaśnienie; **wniosek** mówi, co test naprawdę rozstrzyga. Ładna opowieść nie zastępuje testu, a poprawny technicznie test nie zastępuje przewagi. Ten dziennik jest o pytaniach i standardzie dowodu. Logika wykonania, parametry i własne materiały badawcze pozostają prywatne.
+We separate three things: an **observation** says what happened; a **test** checks an explanation; a **conclusion** says what the test actually resolved. A good story is no substitute for a test, and a technically successful test is no substitute for a trading edge. This notebook is about questions and standards of evidence. Execution logic, parameters, and proprietary research materials remain private.
 
-## 2. Mapa obserwacji
+## 2. What we follow
 
-| Obszar | Co chcemy rozumieć | Jak traktujemy go dziś |
+| Area | What we want to understand | How we treat it today |
 |---|---|---|
-| Krypto | Dynamikę ruchów, różnice płynności i to, ile ruchu zostaje po reakcji | Priorytet prototypu PAPER |
-| Forex | Wpływ sesji, wspólnych informacji i waluty rozliczenia na porównanie wyników | Kierunek dalszych badań |
-| Energia | Wpływ pogody, popytu i ograniczeń podaży na ceny prądu, gazu i ropy | Obserwacja i pytania do testów |
-| Emisje, metale, fracht i woda | Co mierzą różne serie i kiedy mogą pomóc zrozumieć otoczenie innego rynku | Obserwacja; nie każdy odczyt jest ceną transakcji |
+| Crypto | How moves unfold, how liquidity differs, and how much of a move is left after the initial reaction | The current focus of the paper-trading prototype |
+| Foreign exchange (FX) | How trading sessions, shared information, and the reporting currency affect comparisons | A direction for future research |
+| Energy | How weather, demand, and supply constraints affect electricity, natural gas, and oil prices | Observation and questions for future tests |
+| Emissions, metals, freight, and water | What the different series measure and when they help explain another market | Observation; a reported value is not necessarily a tradeable price |
 
-### Krypto: ten sam wykres nie znaczy ten sam rynek
+### Crypto: similar charts do not mean identical markets
 
-Gdy duże krypto rusza, wiele innych potrafi zareagować w zbliżonym momencie. Nas interesuje nie to, ile kresek wygląda podobnie, tylko jak odróżnić ruch wspólny od ruchu, który jeden rynek rzeczywiście poprzedził. Małe aktywo może mieć na wykresie większą zmianę procentową, ale mniejszą płynność. Jeśli pojedyncza drobna transakcja odświeżyła ostatni kurs, wykres może sugerować okazję, której większe zlecenie nie byłoby w stanie wykorzystać.
+When a major crypto asset moves, many others can react around the same time. We are not interested in how many lines look alike. We want to distinguish a shared move from one market genuinely getting ahead of another. A smaller asset can show a bigger percentage move while offering less liquidity. If a single small trade updated the last price, a chart might hint at an opportunity that a larger order could not capture.
 
-Patrzymy też na to, **w czym jest liczony wynik**. Aktywo może zyskać w złotych, a jednocześnie stracić względem aktywa, za które zostało kupione. Dla człowieka pytającego „ile mam teraz w PLN?” ważna jest polska wycena. Dla badacza pytającego „czy ta zamiana zwiększyła liczbę jednostek waluty wyjściowej?” ważna jest para, na której przeprowadzono próbę. Odpowiedzi mogą być różne i obie poprawne.
+We also look at **what currency the result is measured in**. An asset can gain in Polish zlotys while falling relative to the asset used to buy it. If the question is “what is my position worth in PLN now?”, the zloty valuation matters. If the question is “did this exchange leave me with more units of the currency I started with?”, the trading pair matters. The answers can differ and both be right.
 
-### Forex: ruch waluty czy ruch warunków?
+### FX: a currency move or a change in conditions?
 
-Dwie pary mogą zareagować podobnie, bo mają wspólną walutę albo dlatego, że oba rynki dostały tę samą wiadomość makroekonomiczną. Chcemy oddzielić to od sytuacji, w której obserwacja pierwszego rynku pomaga przewidywać późniejszą zmianę na drugim. To wymaga porównania równych okresów, jawnego punktu startu oraz kontroli tego, co było już wiadomo.
+Two pairs can react similarly because they share a currency or because both markets received the same macroeconomic news. We want to distinguish that from an observation in the first market helping predict a later move in the second. That calls for matching time periods, a clear starting point, and a check of what was already known.
 
-Kurs referencyjny jest przydatny do przeliczenia portfela, ale nie jest tym samym co oferta kupna lub sprzedaży dostępna w chwili decyzji. Nie można wyceniać porannego wejścia po później ogłoszonym kursie i udawać, że system znał go wcześniej. W raporcie chcemy pokazywać, kiedy kurs służy wyłącznie celom księgowym, a kiedy odtwarzamy z danych rzeczywisty moment decyzji. NBP opisuje [harmonogram publikacji swoich tabel](https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/informacja-o-terminach-publikacji-kursow-walut/).
+A reference rate can be useful for valuing a portfolio, but it is not the same as a bid or offer available when a decision was made. You cannot value a morning entry at a rate published later and pretend the system knew it beforehand. Our reports should distinguish an exchange rate used for accounting from the market data used to replay a decision. The National Bank of Poland explains its [exchange-rate publication schedule](https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/informacja-o-terminach-publikacji-kursow-walut/).
 
-### Energia: w tej cenie jest fizyczny świat
+### Energy: the physical world is in the price
 
-Cena prądu dla jednej doby może zależeć od prognozowanego popytu, dostępnej produkcji, pogody i możliwości przesyłu. To nie jest po prostu kolejna świeca, którą można porównać z wykresem krypto. W danych dnia następnego rozróżniamy dzień dostawy od chwili opublikowania wyniku aukcji. Pytanie „co system mógł wiedzieć przed aukcją?” nie jest pytaniem o to, „jaka pogoda faktycznie wystąpiła”. Więcej o europejskim łączeniu rynków dnia następnego opisuje [ENTSO-E](https://www.entsoe.eu/network_codes/cacm/implementation/sdac/).
+Electricity prices for a particular delivery day can depend on expected demand, available generation, weather, and transmission capacity. That is not simply another candlestick to put next to a crypto chart. For day-ahead data, we separate the delivery day from the time the auction result was published. “What could the system know before the auction?” is not the same as “what weather actually occurred?” [ENTSO-E](https://www.entsoe.eu/network_codes/cacm/implementation/sdac/) provides more detail on European day-ahead market coupling.
 
-W przypadku ropy i gazu rozróżniamy szok informacyjny od potwierdzonego ograniczenia podaży. Da się postawić hipotezę, że kontynuacja jest bardziej prawdopodobna, kiedy problem fizyczny trwa. Da się także wskazać powód, dla którego to nie wystarczy: zanim potwierdzenie będzie publiczne, oczekiwana skala zakłócenia może już znajdować się w cenie. Oba zdania mogą być prawdziwe. Dopiero porównanie podobnych zdarzeń pokaże, czy po potwierdzeniu regularnie zostaje coś do wykorzystania.
+For oil and natural gas, we distinguish a news shock from a confirmed supply constraint. One hypothesis is that a move is more likely to continue while the physical problem persists. There is also a reason that might not help: by the time the constraint is publicly confirmed, expectations about its scale may already be in the price. Both can be true. Comparing similar events is how we find out whether there is regularly any move left after confirmation.
 
-### Pozostałe nisze: indeks informuje, ale nie składa zlecenia
+### Less-followed markets: an index informs, but it does not place an order
 
-Indeks frachtu może mówić o kosztach przewozu w określonym segmencie. Nie oznacza jednej ceny za każdy rodzaj ładunku i trasę. Indeks wody jest obserwacją określonej części rynku, nie uniwersalną ceną wody. Kontrakt na surowiec, indeks i giełdowy produkt dający ekspozycję na ten surowiec mogą mieć różne ceny i różne zachowanie. Różnica nie jest automatycznie błędem źródła. Trzeba ustalić definicję każdego odczytu.
+A freight index can tell us about shipping costs in a particular segment. It is not a single price for every cargo and route. A water index describes a defined part of the market, not a universal price of water. A commodity contract, an index, and a listed product that provides exposure to the same commodity can have different prices and behave differently. A discrepancy is not automatically a bad data point. First, find out what each series measures.
 
-Jeśli jedna seria jest aktualizowana według sesji giełdy, a druga raz na tydzień, wpisanie ostatniego odczytu w puste dni nie tworzy nowych danych. Przy zmianie miesiąca kontraktu trzeba wiedzieć, czy porównujemy ten sam kontrakt, czy serię zestawioną według jawnej reguły. Można wykorzystać takie serie do szukania pytań. Nie można na ich podstawie przedstawiać zysku z pozycji, której nie odtworzono.
+If one series follows exchange sessions and another is updated weekly, carrying the last observation forward does not create new data. When the contract month changes, be clear whether you are comparing the same contract or a series joined under an explicit rule. These series can help us ask better questions. They cannot establish a profit on a position that was never replayed.
 
-### Jak czytać mapę
+### How to read this map
 
-To mapa kierunku, nie katalog wdrożonych funkcji. Zainteresowanie rynkiem nie znaczy, że istnieje dostęp do danych o wymaganej jakości, że można składać zlecenia ani że znaleziono przewagę. Te trzy kwestie sprawdzamy osobno. Czasem rynek jest interesujący właśnie dlatego, że wyjaśnia ruch gdzie indziej, nawet jeśli nigdy nie będzie przedmiotem symulowanej transakcji.
+It is a map of research interests, not a catalog of finished features. Being interested in a market does not mean we have data of sufficient quality, can place orders, or have found an edge. We check those separately. Sometimes a market is interesting precisely because it helps explain a move elsewhere, even if it is never the subject of a simulated trade.
 
-## 3. Co było wiadomo w chwili decyzji
+## 3. What was known when the decision was made
 
-Pojedynczy wykres może ukryć kilka zegarów. Pierwszy to czas zdarzenia. Drugi to czas, kiedy wiadomość stała się publiczna. Trzeci to czas, kiedy można było skorzystać z notowania. Jeśli źródło publikuje z opóźnieniem albo zmienia dane po pierwszym odczycie, dochodzi jeszcze różnica między wersją dostępną wtedy i wersją widoczną później.
+A single chart can hide several clocks. The first is when an event happened. The second is when the information became public. The third is when a quote became available that could actually be used. If a data source is delayed or revises figures after the first publication, we must also distinguish the version available at the time from the one visible later.
 
-**Fikcyjny przykład:** rynek A zaczyna rosnąć o 09:00. Publiczna wiadomość pojawia się o 09:04. Pierwsze kwotowanie rynku B, z którego można byłoby skorzystać, pojawia się o 09:10. Do tego czasu B urósł już ze 100 do 108; o 09:30 jest na 109. Jeżeli badamy decyzję po wiadomości, ruch ze 100 do 108 nie jest naszym wynikiem. Od dostępnego punktu wejścia cena rośnie tylko o 1, czyli około 0,93% przed kosztami. Jeśli dostępne zlecenie kupna jest jeszcze droższe, pozostaje mniej.
+**Fictional example:** Market A starts rising at 09:00. Public news appears at 09:04. The first usable quote in market B comes at 09:10. By then, B has already risen from 100 to 108; at 09:30 it is at 109. If we are testing a decision made after the news, the move from 100 to 108 is not our result. From the available entry point, the price rises by just 1, about 0.93% before costs. If the actual offer to sell to us is higher still, less of the move is left.
 
-To nie oznacza, że ruch A był nieistotny. Może być użyteczny dla kogoś, kto miał inną regułę, szybsze źródło albo inny instrument. Oznacza jedynie, że nie wolno pożyczać mu lepszego wejścia z przeszłości i przepisywać wyniku na konto późniejszej decyzji.
+That does not make the move in A irrelevant. It might help someone with a different rule, a faster source, or another instrument. It simply means we cannot borrow an earlier, better entry and credit the result to a later decision.
 
-Własną pułapkę ma każda świeca. Znając maksimum i minimum tej samej świecy, niekoniecznie wiemy, które wystąpiło pierwsze. Gdy oba poziomy mogły spowodować przeciwne rozstrzygnięcia, nie wybieramy bez uzasadnienia korzystniejszego. Lepsze dane mogą to rozstrzygnąć. Jeżeli ich nie ma, uczciwa odpowiedź to przedział wyników albo pozycja oznaczona jako nierozstrzygnięta.
+A candlestick comes with its own trap. Knowing the high and low of one bar does not necessarily tell us which came first. If touching both levels could have led to opposite outcomes, we cannot pick the favorable one without a reason. Better data can resolve it. Without those data, an honest result is a range or a position marked as unresolved.
 
-**Ćwiczenie:** B miał ostatni kurs 108, ale pierwsza dostępna oferta sprzedaży do kupna opiewała na 108,50. O 09:30 można wyjść po 108,70, a nie po 109. Co zostało? 0,20 na jednostkę przed prowizją, nie 1,00. A jeśli prowizja obu stron wynosi łącznie 0,25 na jednostkę, pozycja przechodzi na minus. To różnica między wykresem a wykonalnym wynikiem.
+**Try it:** B's last trade was at 108, but the first offer you could buy from was 108.50. At 09:30, you could exit at 108.70, not 109. What is left? Just 0.20 per unit before fees, not 1.00. If the round-trip fee is 0.25 per unit, the position loses money. That is the difference between looking at a chart and modeling an executable result.
 
-Inny przykład to pogoda. Jeżeli oceniamy decyzję przed aukcją energii, porównujemy prognozę znaną wtedy z późniejszą ceną. Nie podmieniamy prognozy zmierzoną produkcją ani poprawioną prognozą z kolejnego dnia. Dane o tym, co faktycznie nastąpiło, są potrzebne do wyjaśnienia wyniku. Nie wolno ich cofać w czasie i przedstawiać jako wcześniejszej wiedzy.
+Weather is another example. To assess a decision before an electricity auction, compare the forecast known at the time with the later price. Do not substitute measured generation or an improved forecast released the following day. Data on what actually happened can help explain the outcome. They cannot be moved backward in time and presented as prior knowledge.
 
-## 4. Czy jeden rynek wyprzedza drugi
+## 4. Does one market lead another
 
-Podobny kierunek ruchu nie dowodzi, że rynek A steruje rynkiem B. Dwie wartości mogą rosnąć razem, bo mają wspólną przyczynę: zmianę oczekiwań, skok awersji do ryzyka albo jedną ważną publikację. Mogą też reagować w podobnym kierunku tylko w wybranym okresie. Zależność może odwrócić się, gdy zmieni się płynność lub inna informacja stanie się ważniejsza.
+A similar direction does not show that market A drives market B. Two prices can rise together because expectations changed, risk appetite shifted, or both markets received the same news. They may also move together only during a specific period. The relationship can reverse when liquidity changes or some other information becomes more important.
 
-Przez **wyprzedzenie** rozumiemy w tym przewodniku praktyczne pytanie: czy po obserwacji A można rozpoznać zmianę B, która jeszcze nie nastąpiła i jest dostępna po realistycznej cenie? Sam fakt, że dane z A mają wcześniejszą godzinę, jest za słaby. Jeżeli jeden rynek działa w weekend, a drugi otwiera się w poniedziałek, pierwszeństwo może wynikać wyłącznie z kalendarza.
+In this guide, **leading** means asking a practical question: once we observe A, can we identify a move that has not yet occurred in B and that could still be accessed at a realistic price? An earlier timestamp in market A is not enough. If one market trades over the weekend and another opens on Monday, the lead could simply be a difference in their calendars.
 
-Chcemy też rozróżnić kierunek i proporcję. Taka obserwacja jak „A rósł o 1%, a B o 2%” nie ustanawia współczynnika dwa do jednego. Trzeba zobaczyć, czy relacja powtarza się przy innych zakresach ruchu, przy spadkach, w spokojnych sesjach i po różnych informacjach. Jeżeli zależność występuje tylko w jednym typie sytuacji, to nadal może być ciekawy wynik. Nie można go jednak opisywać jako uniwersalnej reguły.
+Direction and proportionality are also different. “A rose 1% and B rose 2%” does not establish a two-to-one relationship. We'd need to see whether it repeats for smaller and larger moves, declines, quiet sessions, and different kinds of news. If a relationship only appears in one type of situation, that can still be interesting. We just cannot call it a universal rule.
 
-Do porównania przydaje się prosty punkt odniesienia: zamiast korzystać z A, sprawdzamy, ile da się wywnioskować z samego B. Gdy oba warianty wypadają podobnie, dodatkowa informacja może brzmieć imponująco, ale praktycznie nic nie wnosić. Jeżeli po uwzględnieniu opóźnienia i kosztów różnicy już nie ma, to właśnie jest odpowiedź na pytanie o użyteczność.
+A useful reference is what could be inferred from B alone. If both versions perform similarly, the extra information may sound impressive but add nothing in practice. If the difference disappears once delays and costs are included, that is an answer to the question of whether the information was useful for trading.
 
-**Ćwiczenie:** Masz sześć zdarzeń, przy których A zareagował wcześniej. W czterech oba rynki dostały wspólną wiadomość w chwili, gdy B nie handlował. W dwóch pozostałych B był już otwarty. Które przypadki lepiej badają wyprzedzenie? Te dwa są lepszym punktem startu, ale jest ich zbyt mało na mocne twierdzenie. Pozostałe cztery mogą być świetnymi przykładami wpływu różnego kalendarza. Nie trzeba ich wyrzucać; trzeba nadać im właściwą rolę.
+**Try it:** You have six events in which A moved first. In four, both markets received the same news while B was closed. In the other two, B was already open. Which cases give a better starting point for investigating a lead? The two open-market cases, but there are too few to make a strong claim. The other four can still teach us about different trading schedules. They do not need to be discarded; they need to be labeled correctly.
 
-Wspólna metoda może przejść z krypto na Forex i energię: pilnuj zegara, porównaj z prostą alternatywą, policz koszty, szukaj przykładu, który przeczy tezie. Nie zakładamy, że razem z metodą przeniosą się konkretne reguły. Przewaga w jednym miejscu nie daje licencji na stosowanie tej samej decyzji wszędzie.
+The same research method can move from crypto to FX and energy: watch the clock, compare with a simple alternative, account for costs, and seek an example that contradicts the idea. We do not assume the specific rules will travel with it. An edge in one place is no reason to apply the same decision everywhere.
 
-## 5. Co zostaje po kosztach
+## 5. What is left after costs
 
-Na wykresie najbardziej widoczna jest zmiana ceny, ale wynik zależy także od różnicy między ceną kupna i sprzedaży, opłat i wielkości zlecenia. **Spread** to różnica między najbliższą ofertą kupna a najbliższą ofertą sprzedaży. **Poślizg** to różnica między oczekiwaną ceną wykonania a ceną, którą da się uzyskać w danych warunkach. **Płynność** mówi nie tylko o tym, czy ktokolwiek handluje, lecz także ile można kupić lub sprzedać bez istotnej zmiany ceny.
+On a chart, the price change stands out. The result also depends on the difference between the bid and ask, fees, and order size. The **spread** is the gap between the best bid and the best ask. **Slippage** is the gap between the expected fill price and the price available or obtained under the relevant conditions. **Liquidity** is not just whether someone is trading. It is also how much you can buy or sell without moving the price materially.
 
-**Fikcyjny przykład w PLN:** wykres sugeruje zakup za 100 zł i sprzedaż za 102 zł. Dane o wykonalnych ofertach pokazują zakup po 100,60 zł i sprzedaż po 101,40 zł. Z dwóch złotych robi się 80 groszy. Gdy łączna prowizja to 90 groszy, wynik wynosi **−0,10 zł**, choć cena na wykresie urosła. W tym przykładzie różnicę między cenami z wykresu a ofertami uwzględniliśmy już w cenach wykonania. Nie odejmujemy jej ponownie jako osobnego kosztu.
+**Fictional example in PLN:** The chart suggests buying at 100 and selling at 102. The executable offers imply buying at 100.60 and selling at 101.40. That turns two zlotys into eighty groszy. If the combined fee is ninety groszy, the result is **−0.10 PLN**, despite the rising chart. The difference between the chart marks and available quotes is already reflected in the modeled fill prices. We do not deduct it again as another cost.
 
-| Co liczymy | Fikcyjna wartość | Co mówi liczba |
+| What we measure | Fictional value | What the number tells us |
 |---|---:|---|
-| Różnica cen na wykresie | +2,00 zł | Zmiana referencyjna, nie wynik transakcji |
-| Różnica między wykonalną sprzedażą i zakupem | +0,80 zł | Wynik przed prowizją |
-| Prowizja łącznie | −0,90 zł | Koszt obu stron transakcji |
-| Wynik po opłatach | **−0,10 zł** | Co zostało w modelu po rozliczeniu |
+| Difference between chart prices | +2.00 PLN | Reference move, not a trading result |
+| Difference between executable sale and purchase | +0.80 PLN | Result before fees |
+| Total fees | −0.90 PLN | Cost of both sides of the trade |
+| Result after fees | **−0.10 PLN** | What the model leaves after settlement |
 
-Są też koszty, których w prostym przykładzie nie widać. Jeśli trzymamy instrument wymagający finansowania, jego koszt może zależeć od czasu. Jeśli zmieniamy miesiąc kontraktu, trzeba odróżnić ruch rynku od efektu przejścia między seriami. Jeżeli wycena jest w PLN, a handel odbywa się w innej walucie, wynik samej pozycji różni się od zmiany wartości po przeliczeniu. Każdy z tych elementów powinien być widoczny jako osobna pozycja, o ile dotyczy testu.
+A simple example will miss some costs. An instrument that requires financing can have a cost that depends on how long it is held. When changing contract month, distinguish the market move from the effect of switching contracts. If we calculate results in PLN but trade in another currency, the position's own return can differ from its change in PLN value. When a component applies to a test, it should have a line of its own.
 
-Bardzo ważne jest porównywanie tej samej skali. Zysk z pojedynczej transakcji nie równoważy straty w całym portfelu. Dodatkowo ta sama prowizja kwotowa może być mała przy dużym zakupie, a znacząca przy małym. Z kolei przy dużym zleceniu może pogorszyć się cena wykonania. „Większa pozycja daje ten sam procent” i „ta sama liczba transakcji daje proporcjonalny zysk” to założenia, nie dane.
+It is important to compare the same scale. Profit on a single trade does not cancel out a loss on the whole portfolio. A fixed fee can be small on a large purchase and meaningful on a small one. A bigger order, in turn, may get a worse fill. “A bigger position earns the same percentage” and “more trades mean proportionally more profit” are assumptions, not findings.
 
-Prowizję można odjąć w modelu do grosza. Największa niewiadoma może jednak dotyczyć samego wejścia: czy wybrana ilość była po danej cenie możliwa do zrealizowania? Jeśli znamy wyłącznie ostatnią cenę, powinniśmy pokazać wrażliwość na mniej korzystne wykonanie albo uznać, że nie mamy danych do rozstrzygnięcia. Nie warto robić kalkulacji z przesadną precyzją tam, gdzie punkt wyjścia jest umowny.
+A model can deduct commissions down to the cent. The bigger uncertainty may be whether the chosen size could be filled at the proposed entry price. If we only know the last traded price, we should show how a worse fill changes the result, or say that the data cannot resolve the question. Extra decimal places do not make an assumed entry more reliable.
 
-**Ćwiczenie:** strategia wygrywa 8 razy po 1 zł i przegrywa 2 razy po 5 zł. Czy 80% trafności daje zysk? Nie: 8 zł zysków minus 10 zł strat to **−2 zł**, jeszcze przed prowizjami. W raporcie obok trafności potrzebujemy wielkości wygranych i przegranych oraz tego, jak duże spadki po drodze trzeba było przetrwać.
+**Try it:** A strategy wins eight times at 1 PLN and loses twice at 5 PLN. Does an 80% win rate mean a profit? No. The 8 PLN of gains minus 10 PLN of losses gives **−2 PLN** before fees. Alongside the win rate, a report needs the size of wins and losses and the size of any declines along the way.
 
-## 6. Kiedy brak pozycji ma sens
+## 6. When staying out makes sense
 
-Brak pozycji jest wynikiem, ale nie każdy brak pozycji znaczy to samo. Jeśli system miał poprawne dane i warunki nie dały podstawy do wejścia, to decyzja o powstrzymaniu się. Jeśli nie było aktualnego odczytu, to brak danych. Jeśli rynek był nieobsługiwany lub zawiodła kontrola zapisu, to blokada techniczna. Dla portfela wszystkie trzy przypadki mogą chwilowo wyglądać identycznie. Dla nauki są zupełnie różne.
+Having no position is an outcome, but not every case means the same thing. If the system had valid data and they did not justify entering, it decided to stay out. If a current quote was unavailable, it lacked data. If a market was unsupported or a technical check failed, the system was blocked. To the portfolio, these situations can briefly look identical. They mean different things for what we learn.
 
-| Co się stało | Jak czytać brak transakcji |
+| What happened | What “no trade” means |
 |---|---|
-| Są informacje, ale nie uzasadniają wejścia | Świadoma decyzja: brak pozycji |
-| Nie ma aktualnego kwotowania lub brakuje istotnych informacji | Nie oceniono okazji; brak danych |
-| Instrument nieobsługiwany albo operacja nie przeszła kontroli | Blokada techniczna; to nie sygnał rynkowy |
-| Próba otwarcia nie została wykonana po dostępnej cenie | Brak wykonania; nie udajemy transakcji |
+| Information was available but did not justify entering | A deliberate decision to stay out |
+| A current quote or important input was missing | The opportunity was not assessed; insufficient data |
+| The instrument was unsupported or a check failed | A technical block, not a market signal |
+| An attempted entry did not fill at an available price | No execution; we do not count a fictional trade |
 
-Kiedy oceniamy regułę pomijania wejść, nie patrzymy tylko na uniknięte straty. Trzeba policzyć również pominięte zyski. Jeśli reguła usunęła jedną stratę o wartości 8 zł, ale usunęła też trzy zyski po 4 zł, upraszczając, pogorszyła wynik o 4 zł. To nie oznacza jeszcze, że reguła jest bezwartościowa: może zmniejszać ryzyko w wyjątkowo trudnych warunkach. Taki efekt trzeba jednak nazwać, zamiast przedstawiać go jako poprawę zysku.
+When we assess a rule for skipping entries, we look beyond losses avoided. We also count gains missed. If a rule removed one loss of 8 PLN but skipped three wins of 4 PLN each, it reduced the result by 4 PLN in that simplified example. That does not automatically make it worthless. It may have reduced risk in unusually difficult conditions. But that effect should be described as such, not as an improvement in returns.
 
-Przydatne są trzy osobne porównania: gotówka, wariant bez danego dodatkowego warunku i prosty wariant odniesienia dla tego samego rynku. Gotówka mówi, czy działanie w ogóle coś wniosło. Wariant bez warunku pomaga ocenić, czy nowy filtr poprawił proces. Prosty wariant pokazuje, czy złożoność ma wartość ponad banalną alternatywę. Wszystkie porównania potrzebują tych samych okien, porównywalnego ryzyka i spójnego traktowania kosztów.
+It helps to use three separate comparisons: holding cash, using the same setup without the extra filter, and using a simple reference for the same market. Cash tells us whether acting added anything at all. The unfiltered version helps assess whether the filter made the process better. A simple reference shows whether the complexity adds anything beyond a straightforward alternative. All comparisons need matching time windows, comparable risk, and consistent treatment of costs.
 
-Po otwarciu pozycji pytanie się zmienia. Na wejściu pytamy, czy istnieje uzasadniona okazja. Później pytamy, czy jej powód nadal obowiązuje. To kierunek badań, nie deklaracja zaimplementowanej funkcji. W szczególności decyzja „się poprawi” nie powinna wynikać wyłącznie z tego, ile pozycja już straciła. Gdy badamy zarządzanie otwartą pozycją, potrzebujemy nowych informacji dostępnych w danym momencie i jasnego rozróżnienia między zachowaniem systemu a ustalonym z góry końcem testu.
+Once a position is open, the question changes. At entry, we ask whether the opportunity is justified. Later, we ask whether the original reason still holds. That is a research direction, not a claim that a feature is implemented. In particular, “it will recover” should not follow from how much a position has already lost. To study how open positions are managed, we need new information available at the time and a clear separation between a system decision and the scheduled end of a test.
 
-## 7. Jak odróżniamy ciekawy wynik od dowodu
+## 7. How we distinguish an interesting result from evidence
 
-Najpierw formułujemy pytanie, które da się obalić. „Czasami rynek A pomaga” to obserwacja bez wyraźnej granicy. „W porównywalnych zdarzeniach dołożenie informacji z A poprawia wynik po kosztach względem wariantu bez A” to już coś, co może nie przejść testu. Trzeba jeszcze ustalić z góry, co uznamy za porównywalne zdarzenie i co znaczy poprawa. W publicznym dzienniku opisujemy tę zasadę, nie ujawniamy prywatnych kryteriów.
+First, we state a question that can be proved wrong. “Market A sometimes helps” has no clear boundary. “In comparable events, adding information from A improves results after costs relative to the same approach without A” is something that can fail a test. We still need to decide in advance what counts as a comparable event and what improvement means. This public notebook explains the principle without publishing private criteria.
 
-Kolejny krok to oddzielenie okresu, na którym powstał pomysł, od okresu, na którym go oceniamy. Jeżeli widzimy wynik i poprawiamy regułę, ta część danych przestaje być nowa. Może służyć do dalszej nauki, ale nie jest już niezależnym sprawdzianem. Ten problem pogłębia się, gdy przeglądamy wiele wariantów i opowiadamy tylko o tym najlepszym. O nadmiernym dopasowaniu testów historycznych piszą [Bailey i współautorzy](https://escholarship.org/uc/item/4w1110bb).
+Next, separate the period in which the idea was developed from the period in which it is evaluated. Once we see a result and adjust the rule, that part of the data is no longer new. It can still help us learn, but it no longer offers an independent test. The problem grows if we try many versions and only talk about the winner. [Bailey and co-authors](https://escholarship.org/uc/item/4w1110bb) discuss overfitting in historical tests.
 
-Ważna jest też niezależność obserwacji. Pięć kolejnych ruchów wokół tej samej informacji nie musi oznaczać pięciu niezależnych dowodów. Dziesięć aktywów, które ruszyły po jednej wiadomości, może powiedzieć bardzo dużo o jednym zdarzeniu, ale mało o tym, czy zależność wróci miesiąc później. Dłuższy raport nie rozwiąże tego sam z siebie. Potrzebne są inne zdarzenia, inne okresy i jawne ograniczenia interpretacji.
+Independence matters, too. Five consecutive moves around the same news item may not be five independent pieces of evidence. Ten assets responding to one headline may say a lot about that event and very little about whether the same relationship will appear next month. A longer report does not fix that. We need different events, other periods, and clear limits on what we can infer.
 
-Sprawdzamy, co dzieje się po zmianie warunków. Czy wniosek przetrwa nieco gorsze wykonanie? Czy zależy wyłącznie od jednego wyjątkowego dnia? Czy jest wyciągnięty z rynku, który przez cały badany okres rósł? Czy strata w kilku gorszych przypadkach nie znosi zysku z wielu małych udanych prób? Analiza wrażliwości ma szukać punktu, w którym pomysł przestaje działać. Nie jest konkursem na znalezienie najładniejszej tabeli.
+We also check how results respond when assumptions change. Does the conclusion survive a worse fill? Does it depend on one exceptional day? Did it come from a market that was rising throughout the test? Do a few bad cases wipe out many small gains? Sensitivity analysis should look for when the idea stops working. It is not a competition to produce the prettiest table.
 
-Jeśli wynik jest ujemny lub niejasny, mamy kilka możliwych uczciwych raportów. „W tej próbie wariant przegrywał po kosztach” jest silniejsze niż „mamy za mało danych”. Obie odpowiedzi są czymś innym niż „test techniczny nie mógł się wykonać”. Ważne, by nie traktować żadnej z nich jako automatycznego dowodu, że pomysł jest niemożliwy albo że „na pewno zadziała po dopracowaniu”. Zapisujemy zakres rozstrzygnięcia.
+A negative or unclear outcome can lead to different honest reports. “This version lost after costs in this sample” is more specific than “we do not have enough data.” Both are different from “the test could not run for technical reasons.” None automatically proves that the idea is impossible, or that it will definitely work with a few tweaks. We record what the evidence does and does not resolve.
 
-### Co nas przekona mniej, a co bardziej
+### What would convince us less, and what would convince us more
 
-Mniej przekona nas jedna zyskowna transakcja, screenshot z dobrego tygodnia, wysoka trafność bez wartości strat i zysków albo ładny wynik na danych, na których zbudowano regułę. Bardziej przekona nas raport, w którym z góry wiadomo, co porównywano, widać także nieudane przypadki i wynik utrzymuje się na nowych danych po realistycznych kosztach. Nawet wtedy nie obiecujemy, że warunki się nie zmienią.
+One profitable trade, a screenshot of a good week, a high win rate without the size of gains and losses, or a strong result on the same data used to build the rule would not convince us much. More persuasive evidence would show what was compared in advance, include failed cases, and hold up on new data after realistic costs. Even then, conditions can change.
 
-## 8. Trzy publiczne studia przypadku
+## 8. Three public case studies
 
-Wszystkie liczby w poniższych scenariuszach są wymyślone. Nie są fragmentami prywatnego dziennika NUMFECT, konfiguracją strategii ani wskazaniem, kiedy składać zlecenia.
+All figures below are fictional. They are not extracts from NUMFECT's private journal, strategy settings, or instructions on when to place an order.
 
-### A. Krypto w weekend, ropa w poniedziałek
+### A. Crypto over the weekend, oil on Monday
 
-W sobotę pojawia się ważna informacja. Otwarte krypto spada. Ropa otwiera się w poniedziałek wyżej niż w piątek. Na wspólnym wykresie łatwo powiedzieć, że krypto „uprzedziło” ropę. Ale oba ruchy mogły wynikać z tej samej wiadomości. W sobotę krypto dało pierwszy widoczny odczyt, bo było otwarte, podczas gdy ceny użyte w przykładzie dla ropy nie były wtedy dostępne.
+Important information appears on Saturday. Crypto is open and falls. Oil opens higher on Monday than it closed on Friday. On one chart, it is easy to say that crypto “got ahead of” oil. But both moves could have come from the same news. We saw crypto react first because it was trading, whereas the oil prices in this example were not available during the weekend.
 
-**Pytanie do testu:** po poniedziałkowym otwarciu czy sobotni ruch dostarcza czegoś ponad publiczny kontekst i samą lukę otwarcia? Jeśli największa zmiana ropy nastąpiła między piątkiem a poniedziałkiem, nie przypisujemy jej do transakcji otwartej dopiero w poniedziałek. Porównujemy wyłącznie ruch, który został po pierwszej wykonalnej cenie.
+**Question to test:** After Monday's open, does the weekend crypto move add anything beyond the public information and the opening gap itself? If most of the oil move happened between Friday and Monday, do not credit it to a trade opened on Monday. Compare only what remains after the first executable price.
 
-**Co mogłoby obalić pomysł:** po uwzględnieniu informacji wspólnych i kosztów dodatkowy odczyt z krypto nie poprawia wyniku. Nawet jeśli obraz wygląda efektownie, nie ma podstawy do twierdzenia o przewadze. Odczyty dzienne, takie jak [seria spot Brent w EIA](https://www.eia.gov/dnav/pet/hist/rbrteD.htm), pomagają opisać kontekst, ale nie ustalają ceny wykonania konkretnego instrumentu.
+**What could disprove it:** Once we account for the shared information and trading costs, the crypto observation does not improve the result. The chart may still look striking without supporting an edge. Daily data such as the [EIA Brent spot series](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) are useful context, but they do not establish the fill price for a particular instrument.
 
-### B. Tani prąd w sobotę i słaby wiatr
+### B. Cheaper electricity on Saturday despite weak wind
 
-Wyobraź sobie, że w piątek średnia cena prądu na dobę dostawy wynosi 400 zł/MWh, a w sobotę 240 zł/MWh. Ktoś uznaje, że na pewno powrócił wiatr. Tymczasem przykładowa prognoza wiatru pozostaje słaba, ale przewidywany popyt w weekend spada. Ktoś inny zauważa, że w sąsiedniej strefie też było taniej, i dopisuje jednostronną przyczynę. Może mieć rację, ale z samych dwóch średnich tego nie wiemy.
+Imagine that the average electricity price is 400 PLN/MWh for Friday delivery and 240 PLN/MWh for Saturday. Someone assumes the wind must have come back. In this example, the wind forecast remains weak, but expected demand drops over the weekend. Someone else notices lower prices in a neighboring zone and singles that out as the cause. They might be right, but the two average prices do not tell us that.
 
-**Pytanie do testu:** czy przy porównywalnych prognozach wiatru i słońca zmiana przewidywanego popytu pomaga wyjaśnić zmianę ceny? Przydaje się rozdzielenie prognoz dostępnych przed aukcją, informacji o otoczeniu rynku i faktycznych danych z dnia dostawy. Rozdzielamy też ceny w strefach: powiązanie nie oznacza, że są to identyczne produkty ani że każda zmiana miała tę samą przyczynę.
+**Question to test:** With similar wind and solar forecasts, does a change in expected demand help explain the change in price? Distinguish forecasts available before the auction, information about surrounding markets, and actual delivery-day data. Keep prices for different zones separate: a connection between markets does not mean they are identical products or that all moves have the same cause.
 
-**Co mogłoby obalić pomysł:** po uwzględnieniu innych zmian weekendowy efekt zanika albo podobne prognozy dawały odmienne wyniki w kolejnych sesjach. Jedna przekonująca sobota nie ustanawia reguły. Takie badanie jest użyteczne nawet wtedy, gdy prąd pozostaje dla nas wyłącznie źródłem obserwacji.
+**What could disprove it:** Once other changes are included, the weekend effect disappears, or similar forecasts are followed by different outcomes in later sessions. One convincing Saturday does not establish a rule. The study can still be useful even if we only observe electricity and never simulate an electricity trade.
 
-### C. Filtr, który unika strat i usuwa zyski
+### C. A filter that avoids losses and removes wins
 
-Załóżmy, że badamy 20 fikcyjnych okazji. Bez dodatkowego warunku wynik wynosi +12 zł po kosztach. Po dodaniu filtra pomijamy osiem pozycji, w tym kilka stratnych. W sumie uniknięte straty wynoszą 9 zł, ale pominięte zyski wynoszą 14 zł. Nowy wariant kończy na +7 zł. W prezentacji można powiedzieć „filtr uniknął kilku strat” i nie skłamać, a mimo to wprowadzić odbiorcę w błąd przez brak drugiej połowy obrazu.
+Imagine testing twenty fictional opportunities. Without an extra rule, the result is +12 PLN after costs. With a filter, eight positions are skipped, including some losers. Avoided losses total 9 PLN, but missed gains total 14 PLN. The filtered version ends at +7 PLN. A presentation could truthfully say “the filter avoided several losses” and still mislead the reader by leaving out the other half.
 
-**Pytanie do testu:** czy filtr poprawia to, co faktycznie chcieliśmy poprawić? Jeśli celem był dodatkowy zysk, w tym przykładzie nie. Jeżeli celem było mniejsze maksymalne obsunięcie, sam wynik końcowy nie odpowiada na pytanie: potrzebujemy przebiegu wartości portfela i porównania ryzyka.
+**Question to test:** Does the filter improve the thing we actually wanted to improve? If that was profit, not in this example. If we wanted a smaller maximum drawdown, the final result does not answer the question. We need to see how portfolio value changed along the way and compare risk.
 
-**Co mogłoby obalić pomysł:** filtr działa nie lepiej niż pomijanie tej samej liczby pozycji w podobnych warunkach albo efekt znika, kiedy powtarzamy próbę w innym okresie. Wtedy nie mamy dowodu, że kryterium wyboru pomijanych transakcji wnosi coś ponad samą redukcję aktywności.
+**What could disprove it:** The filter does no better than skipping the same number of positions under similar conditions, or the effect disappears when we repeat the test in another period. Then we do not have evidence that the specific selection rule adds anything beyond trading less.
 
-### Pytanie wspólne dla trzech scenariuszy
+### A question for all three cases
 
-Przy każdym przykładzie dopisz dwa zdania: „Co wiedziałem przed decyzją?” i „Co wiedziałem dopiero po wyniku?”. Jeśli drugie zdanie zmienia to, co system według historii miał rzekomo wiedzieć wcześniej, test wymaga poprawki. Potem dodaj jedno pytanie: „Jaki byłby wynik bez działania albo z prostszą decyzją?”. Te trzy kroki wierniej opisują pracę badawczą niż sam końcowy procent.
+For each case, write two sentences: “What did I know before the decision?” and “What did I only learn afterward?” If the second sentence changes what you are claiming the system knew earlier, the test needs a correction. Then ask what the result would have been if you had done nothing or made a simpler decision. Those three questions describe the work better than the final percentage alone.
 
-## 9. Co zobaczysz w raportach
+## 9. What you will see in our reports
 
-Publiczna notatka ma się dać przeczytać bez znajomości kodu. Powinna odpowiedzieć na pięć pytań:
+A public note should make sense without reading the code. It should answer five questions:
 
-1. **Co sprawdzaliśmy?** Jeden konkretny problem, nie ogólna obietnica przewagi.
-2. **Na czym?** Dane symulowane, dane historyczne albo publiczna obserwacja; jeśli to ważne, także zakres czasowy i kategorie kosztów.
-3. **Z czym porównaliśmy?** Bez pozycji, z wariantem prostszym albo innym właściwym odniesieniem.
-4. **Co wyszło i gdzie to się nie sprawdziło?** Także gdy wynik jest ujemny albo test nie daje rozstrzygnięcia.
-5. **Czego to nie dowodzi?** Poprawne wykonanie techniczne, wynik badawczy i rentowność w realnym handlu są odrębnymi rzeczami.
+1. **What did we test?** One specific question, not a general promise of an edge.
+2. **What did we use?** Simulated data, historical data, or public observations; where relevant, the period and categories of trading costs.
+3. **What did we compare it with?** Cash, a simpler version, or another relevant benchmark.
+4. **What happened, and where did it fail?** That includes a negative or inconclusive result.
+5. **What does it not prove?** Technical execution, a research finding, and profitability in live markets are separate claims.
 
-Przykładowa notatka publiczna mogłaby brzmieć: „Sprawdziliśmy, czy uwzględnienie dodatkowej informacji pomagało w odtworzeniu decyzji. Na danych dostępnych po uwzględnieniu opóźnienia efekt nie utrzymał się po kosztach. Wniosek dotyczy tej próby; nie rozstrzyga zachowania w innych okresach”. Brzmienie jest mniej efektowne niż „odkryliśmy przewagę”, ale odbiorca wie, na czym stoi.
+A public note might say: “We tested whether an extra source of information improved a replayed decision. After accounting for the delay before the information was usable, the effect did not hold up after costs. The result applies to this sample and does not resolve what happens in other periods.” It is less dramatic than “we found an edge,” but it tells the reader where things stand.
 
-Nie będziemy sklejać z teorii wyniku, którego nikt nie zmierzył. Jeśli pojedyncza próba potrwała minutę i dała zysk na sztucznych cenach, jest nadal jedną próbą. Gdy pomnoży się ją przez liczbę minut w dobie, otrzymuje się odpowiedź na pytanie arytmetyczne, nie wynik dobowy. Rzeczywista liczba okazji, koszty i straty wymagają odrębnego pomiaru. Nie przedstawiamy hipotetycznych liczb jako marketingowej obietnicy.
+We will not assemble a headline figure from an outcome that nobody measured. A one-minute test that made a profit on synthetic prices is still one test. Multiplying it by the number of minutes in a day answers an arithmetic question, not what happened over a day. Tradeable opportunities, costs, and losses require a separate measurement. We do not turn hypothetical numbers into a marketing promise.
 
-Granica publikacji jest prosta: dzielimy się pytaniami, podejściem do oceny i ostrożnie opisanym wynikiem, jeżeli nadaje się do ujawnienia. Nie publikujemy kodu, prywatnych plików, parametrów i progów decyzji, konfiguracji portfeli, logów wykonawczych, danych dostępowych ani odnośników do prywatnego zaplecza projektu. Odbiorca może zrozumieć co sprawdzamy bez otrzymywania instrukcji, jak odtworzyć wewnętrzny silnik.
+The boundary for publication is straightforward: we share questions, how we assess evidence, and carefully described findings that are appropriate to release. We do not share source code, private files, decision thresholds or settings, portfolio configurations, execution logs, credentials, or links to the project's private infrastructure. Readers can understand what we are testing without receiving instructions for recreating the engine.
 
-Na tym etapie największą wartością dla przyszłego użytkownika jest możliwość prześledzenia decyzji bez zakładania rachunku do realnego handlu. Dla projektu wartość jest równie konkretna: możemy szybciej porzucać słabe pomysły i koncentrować się na eksperymentach, które coś wyjaśniają. Tak rozumiemy postęp, nawet wtedy, gdy w danym tygodniu najważniejszy wniosek brzmi „nie wiemy jeszcze”.
+At this stage, the main benefit for a future user is being able to inspect a decision without opening a live account. For the project, the benefit is equally concrete: we can drop weak ideas faster and spend more time on experiments that explain something. That counts as progress even in a week when the most important conclusion is “we do not know yet.”
 
-## 10. Słownik i źródła
+## 10. Glossary and sources
 
-| Pojęcie | Proste znaczenie |
+| Term | Plain meaning |
 |---|---|
-| PAPER | Symulacja z wirtualnym kapitałem, bez realnych zleceń i pieniędzy |
-| Kwotowanie | Dostępna oferta kupna lub sprzedaży; nie zawsze równa ostatniej cenie |
-| Spread | Odstęp między ofertą kupna a ofertą sprzedaży |
-| Poślizg | Różnica między oczekiwaną ceną a ceną wykonania |
-| Punkt odniesienia | Alternatywa, na tle której oceniamy wynik, np. gotówka |
-| Obsunięcie | Jak mocno wartość portfela spadła od wcześniejszego szczytu |
-| Wyprzedzenie | Czy obserwacja jednego rynku pomaga ocenić późniejszy ruch drugiego |
-| Niezależny test | Ocena na danych, których nie użyto do wyboru reguły |
-| Cena referencyjna | Wartość do obserwacji lub wyceny, niekoniecznie dostępna do zawarcia transakcji |
+| Paper trading | Simulation with virtual capital, without real orders or money |
+| Quote | An available bid or ask; not necessarily the last traded price |
+| Spread | The gap between the bid and the ask |
+| Slippage | The difference between the expected fill price and the price obtained |
+| Benchmark | An alternative used to judge a result, such as holding cash |
+| Drawdown | How far the value of a portfolio fell from an earlier peak |
+| Lead | Whether an observation in one market helps assess a later move in another |
+| Independent test | An evaluation on data not used to select the rule |
+| Reference price | A value used for observation or valuation, not necessarily available for execution |
 
-**Materiały do dalszej lektury:** [ENTSO-E: europejski rynek dnia następnego](https://www.entsoe.eu/network_codes/cacm/implementation/sdac/), [EIA: dzienne odczyty Brent spot](https://www.eia.gov/dnav/pet/hist/rbrteD.htm), [NBP: terminy publikacji tabel kursów](https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/informacja-o-terminach-publikacji-kursow-walut/), [Bailey i współautorzy: nadmierne dopasowanie testów historycznych](https://escholarship.org/uc/item/4w1110bb). To źródła edukacyjne, nie lista prywatnych dostawców danych ani informacja o aktywnych integracjach.
+**Further reading:** [ENTSO-E: the European day-ahead market](https://www.entsoe.eu/network_codes/cacm/implementation/sdac/), [EIA: daily Brent spot observations](https://www.eia.gov/dnav/pet/hist/rbrteD.htm), [National Bank of Poland: exchange-rate publication schedule](https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/informacja-o-terminach-publikacji-kursow-walut/), and [Bailey and co-authors: backtest overfitting](https://escholarship.org/uc/item/4w1110bb). These are educational references, not a list of private data providers or active integrations.
 
-**Na koniec:** dobry system powinien umieć odpowiedzieć „dlaczego?”, ale również „czego nie wiem?”. NUMFECT powstaje po to, żeby obie odpowiedzi było widać obok wyniku.
+A good system should be able to answer “why?” and “what don't I know?” NUMFECT is being built so that both answers sit alongside the result.
 
-[NUMFECT na X](https://x.com/NUMFECT)
+[NUMFECT on X](https://x.com/NUMFECT)
+
