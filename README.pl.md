@@ -1,6 +1,8 @@
 # NUMFECT | Co rynek zdążył już wycenić?
 
-**Polski** · [Read in English](README.md)
+[Read in English](README.md) · **Polski** · [Español](README.es.md) · [Português (Brasil)](README.pt-br.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-cn.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Kiswahili](README.sw.md) · [isiZulu](README.zu.md)
+
+Języki dobraliśmy z myślą o szerokim gronie odbiorców, inspirując się G20. Nie jest to oficjalna lista języków G20.
 
 **No position is a position.**  
 **Brak pozycji to też pozycja.**
@@ -10,19 +12,26 @@
 **Streszczenie po polsku.** NUMFECT to prototyp do testowania decyzji bez ryzykowania prawdziwych pieniędzy. Ten publiczny przewodnik pokazuje, co obserwujemy w krypto, na Forexie i na mniej śledzonych rynkach, co uznajemy za dowód i dlaczego porównujemy działanie z brakiem pozycji. Wszystkie przykłady liczbowe są fikcyjne. Nie ujawniamy kodu, reguł wykonania ani prywatnych wyników.
 
 **Czas lektury: około 30 minut razem z przykładami i krótkimi ćwiczeniami.**
+### Spis treści
 
-1. [Co budujemy i gdzie jesteśmy](#1-co-budujemy-i-gdzie-jesteśmy)
-2. [Mapa obserwacji](#2-mapa-obserwacji)
-3. [Co było wiadomo w chwili decyzji](#3-co-było-wiadomo-w-chwili-decyzji)
-4. [Czy jeden rynek wyprzedza drugi](#4-czy-jeden-rynek-wyprzedza-drugi)
-5. [Co zostaje po kosztach](#5-co-zostaje-po-kosztach)
-6. [Kiedy brak pozycji ma sens](#6-kiedy-brak-pozycji-ma-sens)
-7. [Jak odróżniamy ciekawy wynik od dowodu](#7-jak-odróżniamy-ciekawy-wynik-od-dowodu)
-8. [Trzy publiczne studia przypadku](#8-trzy-publiczne-studia-przypadku)
-9. [Co zobaczysz w raportach](#9-co-zobaczysz-w-raportach)
-10. [Słownik i źródła](#10-słownik-i-źródła)
+1. [Co budujemy i gdzie jesteśmy](#chapter-01)
+2. [Mapa obserwacji](#chapter-02)
+3. [Co było wiadomo w chwili decyzji](#chapter-03)
+4. [Czy jeden rynek wyprzedza drugi](#chapter-04)
+5. [Co zostaje po kosztach](#chapter-05)
+6. [Kiedy brak pozycji ma sens](#chapter-06)
+7. [Jak odróżniamy ciekawy wynik od dowodu](#chapter-07)
+8. [Trzy publiczne studia przypadku](#chapter-08)
+9. [Co zobaczysz w raportach](#chapter-09)
+10. [Słownik i źródła](#chapter-10)
+
+<a name="chapter-01"></a>
 
 ## 1. Co budujemy i gdzie jesteśmy
+
+![Ilustracja 1: Co budujemy i gdzie jesteśmy](figure-01-prototype.svg)
+
+*Najpierw obserwacja, potem test i wniosek. Te etapy nie są dowodem rentowności.*
 
 Wyobraź sobie, że otwierasz wykres wieczorem. Widać, gdzie cena spadła, gdzie odbiła i gdzie „wystarczyło” kupić. To prawda o wykresie, ale jeszcze nie prawda o decyzji. Rano nie znałeś dalszego ciągu. W chwili, gdy zobaczyłeś zmianę, rynek mógł już uwzględnić większość informacji. Cena na ekranie mogła wyglądać lepiej niż cena, po której dałoby się kupić. A gdybyś wszedł, nie miałbyś pewności, czy warto czekać, czy wyjść.
 
@@ -34,7 +43,13 @@ Docelowy produkt ma pomagać także wtedy, gdy strategia się nie sprawdza. Jeś
 
 Rozróżniamy trzy stopnie: **obserwacja** opisuje, co się stało; **test** sprawdza jedno wyjaśnienie; **wniosek** mówi, co test naprawdę rozstrzyga. Ładna opowieść nie zastępuje testu, a poprawny technicznie test nie zastępuje przewagi. Ten dziennik jest o pytaniach i standardzie dowodu. Logika wykonania, parametry i własne materiały badawcze pozostają prywatne.
 
+<a name="chapter-02"></a>
+
 ## 2. Mapa obserwacji
+
+![Ilustracja 2: Mapa obserwacji](figure-02-markets.svg)
+
+*Cztery obszary obserwacji. Symbole nie oznaczają pozycji handlowych.*
 
 | Obszar | Co chcemy rozumieć | Jak traktujemy go dziś |
 |---|---|---|
@@ -71,7 +86,13 @@ Jeśli jedna seria jest aktualizowana według sesji giełdy, a druga raz na tydz
 
 To mapa kierunku, nie katalog wdrożonych funkcji. Zainteresowanie rynkiem nie znaczy, że istnieje dostęp do danych o wymaganej jakości, że można składać zlecenia ani że znaleziono przewagę. Te trzy kwestie sprawdzamy osobno. Czasem rynek jest interesujący właśnie dlatego, że wyjaśnia ruch gdzie indziej, nawet jeśli nigdy nie będzie przedmiotem symulowanej transakcji.
 
+<a name="chapter-03"></a>
+
 ## 3. Co było wiadomo w chwili decyzji
+
+![Ilustracja 3: Co było wiadomo w chwili decyzji](figure-03-clock.svg)
+
+*09:10 to fikcyjne wejście. Wzrost do 108 wydarzył się przed nim.*
 
 Pojedynczy wykres może ukryć kilka zegarów. Pierwszy to czas zdarzenia. Drugi to czas, kiedy wiadomość stała się publiczna. Trzeci to czas, kiedy można było skorzystać z notowania. Jeśli źródło publikuje z opóźnieniem albo zmienia dane po pierwszym odczycie, dochodzi jeszcze różnica między wersją dostępną wtedy i wersją widoczną później.
 
@@ -85,7 +106,13 @@ Własną pułapkę ma każda świeca. Znając maksimum i minimum tej samej świe
 
 Inny przykład to pogoda. Jeżeli oceniamy decyzję przed aukcją energii, porównujemy prognozę znaną wtedy z późniejszą ceną. Nie podmieniamy prognozy zmierzoną produkcją ani poprawioną prognozą z kolejnego dnia. Dane o tym, co faktycznie nastąpiło, są potrzebne do wyjaśnienia wyniku. Nie wolno ich cofać w czasie i przedstawiać jako wcześniejszej wiedzy.
 
+<a name="chapter-04"></a>
+
 ## 4. Czy jeden rynek wyprzedza drugi
+
+![Ilustracja 4: Czy jeden rynek wyprzedza drugi](figure-04-lead-lag.svg)
+
+*① Wspólna przyczyna. ② A wyprzedza B: osobna hipoteza, która wymaga dowodu.*
 
 Podobny kierunek ruchu nie dowodzi, że rynek A steruje rynkiem B. Dwie wartości mogą rosnąć razem, bo mają wspólną przyczynę: zmianę oczekiwań, skok awersji do ryzyka albo jedną ważną publikację. Mogą też reagować w podobnym kierunku tylko w wybranym okresie. Zależność może odwrócić się, gdy zmieni się płynność lub inna informacja stanie się ważniejsza.
 
@@ -99,7 +126,13 @@ Do porównania przydaje się prosty punkt odniesienia: zamiast korzystać z A, s
 
 Wspólna metoda może przejść z krypto na Forex i energię: pilnuj zegara, porównaj z prostą alternatywą, policz koszty, szukaj przykładu, który przeczy tezie. Nie zakładamy, że razem z metodą przeniosą się konkretne reguły. Przewaga w jednym miejscu nie daje licencji na stosowanie tej samej decyzji wszędzie.
 
+<a name="chapter-05"></a>
+
 ## 5. Co zostaje po kosztach
+
+![Ilustracja 5: Co zostaje po kosztach](figure-05-after-costs.svg)
+
+*Ruch z wykresu → różnica wykonalnych cen → wynik po prowizji. Dane fikcyjne.*
 
 Na wykresie najbardziej widoczna jest zmiana ceny, ale wynik zależy także od różnicy między ceną kupna i sprzedaży, opłat i wielkości zlecenia. **Spread** to różnica między najbliższą ofertą kupna a najbliższą ofertą sprzedaży. **Poślizg** to różnica między oczekiwaną ceną wykonania a ceną, którą da się uzyskać w danych warunkach. **Płynność** mówi nie tylko o tym, czy ktokolwiek handluje, lecz także ile można kupić lub sprzedać bez istotnej zmiany ceny.
 
@@ -120,7 +153,13 @@ Prowizję można odjąć w modelu do grosza. Największa niewiadoma może jednak
 
 **Ćwiczenie:** strategia wygrywa 8 razy po 1 zł i przegrywa 2 razy po 5 zł. Czy 80% trafności daje zysk? Nie: 8 zł zysków minus 10 zł strat to **−2 zł**, jeszcze przed prowizjami. W raporcie obok trafności potrzebujemy wielkości wygranych i przegranych oraz tego, jak duże spadki po drodze trzeba było przetrwać.
 
+<a name="chapter-06"></a>
+
 ## 6. Kiedy brak pozycji ma sens
+
+![Ilustracja 6: Kiedy brak pozycji ma sens](figure-06-no-trade.svg)
+
+*Cztery możliwości: świadoma rezygnacja, brak danych, blokada lub brak wykonania.*
 
 Brak pozycji jest wynikiem, ale nie każdy brak pozycji znaczy to samo. Jeśli system miał poprawne dane i warunki nie dały podstawy do wejścia, to decyzja o powstrzymaniu się. Jeśli nie było aktualnego odczytu, to brak danych. Jeśli rynek był nieobsługiwany lub zawiodła kontrola zapisu, to blokada techniczna. Dla portfela wszystkie trzy przypadki mogą chwilowo wyglądać identycznie. Dla nauki są zupełnie różne.
 
@@ -137,7 +176,13 @@ Przydatne są trzy osobne porównania: gotówka, wariant bez danego dodatkowego 
 
 Po otwarciu pozycji pytanie się zmienia. Na wejściu pytamy, czy istnieje uzasadniona okazja. Później pytamy, czy jej powód nadal obowiązuje. To kierunek badań, nie deklaracja zaimplementowanej funkcji. W szczególności decyzja „się poprawi” nie powinna wynikać wyłącznie z tego, ile pozycja już straciła. Gdy badamy zarządzanie otwartą pozycją, potrzebujemy nowych informacji dostępnych w danym momencie i jasnego rozróżnienia między zachowaniem systemu a ustalonym z góry końcem testu.
 
+<a name="chapter-07"></a>
+
 ## 7. Jak odróżniamy ciekawy wynik od dowodu
+
+![Ilustracja 7: Jak odróżniamy ciekawy wynik od dowodu](figure-07-evidence.svg)
+
+*Pomysł powstaje na jednych danych, a sprawdzamy go na innych.*
 
 Najpierw formułujemy pytanie, które da się obalić. „Czasami rynek A pomaga” to obserwacja bez wyraźnej granicy. „W porównywalnych zdarzeniach dołożenie informacji z A poprawia wynik po kosztach względem wariantu bez A” to już coś, co może nie przejść testu. Trzeba jeszcze ustalić z góry, co uznamy za porównywalne zdarzenie i co znaczy poprawa. W publicznym dzienniku opisujemy tę zasadę, nie ujawniamy prywatnych kryteriów.
 
@@ -153,7 +198,13 @@ Jeśli wynik jest ujemny lub niejasny, mamy kilka możliwych uczciwych raportów
 
 Mniej przekona nas jedna zyskowna transakcja, screenshot z dobrego tygodnia, wysoka trafność bez wartości strat i zysków albo ładny wynik na danych, na których zbudowano regułę. Bardziej przekona nas raport, w którym z góry wiadomo, co porównywano, widać także nieudane przypadki i wynik utrzymuje się na nowych danych po realistycznych kosztach. Nawet wtedy nie obiecujemy, że warunki się nie zmienią.
 
+<a name="chapter-08"></a>
+
 ## 8. Trzy publiczne studia przypadku
+
+![Ilustracja 8: Trzy publiczne studia przypadku](figure-08-cases.svg)
+
+*A: krypto i ropa. B: prąd i wiatr. C: uniknięte straty a pominięte zyski.*
 
 Wszystkie liczby w poniższych scenariuszach są wymyślone. Nie są fragmentami prywatnego dziennika NUMFECT, konfiguracją strategii ani wskazaniem, kiedy składać zlecenia.
 
@@ -185,7 +236,13 @@ Załóżmy, że badamy 20 fikcyjnych okazji. Bez dodatkowego warunku wynik wynos
 
 Przy każdym przykładzie dopisz dwa zdania: „Co wiedziałem przed decyzją?” i „Co wiedziałem dopiero po wyniku?”. Jeśli drugie zdanie zmienia to, co system według historii miał rzekomo wiedzieć wcześniej, test wymaga poprawki. Potem dodaj jedno pytanie: „Jaki byłby wynik bez działania albo z prostszą decyzją?”. Te trzy kroki wierniej opisują pracę badawczą niż sam końcowy procent.
 
+<a name="chapter-09"></a>
+
 ## 9. Co zobaczysz w raportach
+
+![Ilustracja 9: Co zobaczysz w raportach](figure-09-report.svg)
+
+*Notatka publiczna odpowiada na pięć pytań, w tym czego test nie dowodzi.*
 
 Publiczna notatka ma się dać przeczytać bez znajomości kodu. Powinna odpowiedzieć na pięć pytań:
 
@@ -203,7 +260,13 @@ Granica publikacji jest prosta: dzielimy się pytaniami, podejściem do oceny i 
 
 Na tym etapie największą wartością dla przyszłego użytkownika jest możliwość prześledzenia decyzji bez zakładania rachunku do realnego handlu. Dla projektu wartość jest równie konkretna: możemy szybciej porzucać słabe pomysły i koncentrować się na eksperymentach, które coś wyjaśniają. Tak rozumiemy postęp, nawet wtedy, gdy w danym tygodniu najważniejszy wniosek brzmi „nie wiemy jeszcze”.
 
+<a name="chapter-10"></a>
+
 ## 10. Słownik i źródła
+
+![Ilustracja 10: Słownik i źródła](figure-10-glossary.svg)
+
+*Najpierw wspólne definicje, dopiero potem porównanie raportów.*
 
 | Pojęcie | Proste znaczenie |
 |---|---|

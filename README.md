@@ -1,25 +1,34 @@
 # NUMFECT | What has the market already priced in?
 
-**English** · [Czytaj po polsku](README.pl.md)
+**English** · [Czytaj po polsku](README.pl.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-br.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-cn.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Kiswahili](README.sw.md) · [isiZulu](README.zu.md)
+
+These language editions were selected for broad readership, with the G20 as inspiration. This is not an official G20 language list.
 
 **No position is a position.**
 
 NUMFECT is a prototype for testing decisions without risking real money. This public guide explains what we follow in crypto, FX and less-followed markets, what we count as evidence, and why we compare taking a position with staying out. All numerical examples below are fictional. This guide contains no source code, execution rules, or private test results.
 
 **Reading time: about 30 minutes, including the examples and short exercises.**
+### Contents
 
-1. [What we are building and where we stand](#1-what-we-are-building-and-where-we-stand)
-2. [What we follow](#2-what-we-follow)
-3. [What was known when the decision was made](#3-what-was-known-when-the-decision-was-made)
-4. [Does one market lead another](#4-does-one-market-lead-another)
-5. [What is left after costs](#5-what-is-left-after-costs)
-6. [When staying out makes sense](#6-when-staying-out-makes-sense)
-7. [How we distinguish an interesting result from evidence](#7-how-we-distinguish-an-interesting-result-from-evidence)
-8. [Three public case studies](#8-three-public-case-studies)
-9. [What you will see in our reports](#9-what-you-will-see-in-our-reports)
-10. [Glossary and sources](#10-glossary-and-sources)
+1. [What we are building and where we stand](#chapter-01)
+2. [What we follow](#chapter-02)
+3. [What was known when the decision was made](#chapter-03)
+4. [Does one market lead another](#chapter-04)
+5. [What is left after costs](#chapter-05)
+6. [When staying out makes sense](#chapter-06)
+7. [How we distinguish an interesting result from evidence](#chapter-07)
+8. [Three public case studies](#chapter-08)
+9. [What you will see in our reports](#chapter-09)
+10. [Glossary and sources](#chapter-10)
+
+<a name="chapter-01"></a>
 
 ## 1. What we are building and where we stand
+
+![Illustration 1: What we are building and where we stand](figure-01-prototype.svg)
+
+*Observe, test, then conclude. The checks are not a claim of profitability.*
 
 Imagine opening a chart in the evening. You can see where the price fell, where it bounced, and where you “just had to buy.” That is a true description of the chart, but not of the decision. In the morning, you did not know what would happen next. By the time you saw the change, the market might already have priced in most of the information. The price on the screen might have looked better than the price you could actually buy at. And if you had entered, you would not have known for sure whether to wait or get out.
 
@@ -31,7 +40,13 @@ The eventual product should be useful even when a strategy fails. If the answer 
 
 We separate three things: an **observation** says what happened; a **test** checks an explanation; a **conclusion** says what the test actually resolved. A good story is no substitute for a test, and a technically successful test is no substitute for a trading edge. This notebook is about questions and standards of evidence. Execution logic, parameters, and proprietary research materials remain private.
 
+<a name="chapter-02"></a>
+
 ## 2. What we follow
+
+![Illustration 2: What we follow](figure-02-markets.svg)
+
+*Four areas of observation; the symbols are not trading positions.*
 
 | Area | What we want to understand | How we treat it today |
 |---|---|---|
@@ -68,7 +83,13 @@ If one series follows exchange sessions and another is updated weekly, carrying 
 
 It is a map of research interests, not a catalog of finished features. Being interested in a market does not mean we have data of sufficient quality, can place orders, or have found an edge. We check those separately. Sometimes a market is interesting precisely because it helps explain a move elsewhere, even if it is never the subject of a simulated trade.
 
+<a name="chapter-03"></a>
+
 ## 3. What was known when the decision was made
+
+![Illustration 3: What was known when the decision was made](figure-03-clock.svg)
+
+*09:10 is the illustrative entry. The move to 108 happened before it.*
 
 A single chart can hide several clocks. The first is when an event happened. The second is when the information became public. The third is when a quote became available that could actually be used. If a data source is delayed or revises figures after the first publication, we must also distinguish the version available at the time from the one visible later.
 
@@ -82,7 +103,13 @@ A candlestick comes with its own trap. Knowing the high and low of one bar does 
 
 Weather is another example. To assess a decision before an electricity auction, compare the forecast known at the time with the later price. Do not substitute measured generation or an improved forecast released the following day. Data on what actually happened can help explain the outcome. They cannot be moved backward in time and presented as prior knowledge.
 
+<a name="chapter-04"></a>
+
 ## 4. Does one market lead another
+
+![Illustration 4: Does one market lead another](figure-04-lead-lag.svg)
+
+*① One shared cause. ② A leads B: a separate hypothesis that requires evidence.*
 
 A similar direction does not show that market A drives market B. Two prices can rise together because expectations changed, risk appetite shifted, or both markets received the same news. They may also move together only during a specific period. The relationship can reverse when liquidity changes or some other information becomes more important.
 
@@ -96,7 +123,13 @@ A useful reference is what could be inferred from B alone. If both versions perf
 
 The same research method can move from crypto to FX and energy: watch the clock, compare with a simple alternative, account for costs, and seek an example that contradicts the idea. We do not assume the specific rules will travel with it. An edge in one place is no reason to apply the same decision everywhere.
 
+<a name="chapter-05"></a>
+
 ## 5. What is left after costs
+
+![Illustration 5: What is left after costs](figure-05-after-costs.svg)
+
+*Chart move → executable price difference → result after fees. Fictional data.*
 
 On a chart, the price change stands out. The result also depends on the difference between the bid and ask, fees, and order size. The **spread** is the gap between the best bid and the best ask. **Slippage** is the gap between the expected fill price and the price available or obtained under the relevant conditions. **Liquidity** is not just whether someone is trading. It is also how much you can buy or sell without moving the price materially.
 
@@ -117,7 +150,13 @@ A model can deduct commissions down to the cent. The bigger uncertainty may be w
 
 **Try it:** A strategy wins eight times at 1 PLN and loses twice at 5 PLN. Does an 80% win rate mean a profit? No. The 8 PLN of gains minus 10 PLN of losses gives **−2 PLN** before fees. Alongside the win rate, a report needs the size of wins and losses and the size of any declines along the way.
 
+<a name="chapter-06"></a>
+
 ## 6. When staying out makes sense
+
+![Illustration 6: When staying out makes sense](figure-06-no-trade.svg)
+
+*Four possibilities: a deliberate pass, missing data, a technical block, or no fill.*
 
 Having no position is an outcome, but not every case means the same thing. If the system had valid data and they did not justify entering, it decided to stay out. If a current quote was unavailable, it lacked data. If a market was unsupported or a technical check failed, the system was blocked. To the portfolio, these situations can briefly look identical. They mean different things for what we learn.
 
@@ -134,7 +173,13 @@ It helps to use three separate comparisons: holding cash, using the same setup w
 
 Once a position is open, the question changes. At entry, we ask whether the opportunity is justified. Later, we ask whether the original reason still holds. That is a research direction, not a claim that a feature is implemented. In particular, “it will recover” should not follow from how much a position has already lost. To study how open positions are managed, we need new information available at the time and a clear separation between a system decision and the scheduled end of a test.
 
+<a name="chapter-07"></a>
+
 ## 7. How we distinguish an interesting result from evidence
+
+![Illustration 7: How we distinguish an interesting result from evidence](figure-07-evidence.svg)
+
+*Develop on one set of data; check on another.*
 
 First, we state a question that can be proved wrong. “Market A sometimes helps” has no clear boundary. “In comparable events, adding information from A improves results after costs relative to the same approach without A” is something that can fail a test. We still need to decide in advance what counts as a comparable event and what improvement means. This public notebook explains the principle without publishing private criteria.
 
@@ -150,7 +195,13 @@ A negative or unclear outcome can lead to different honest reports. “This vers
 
 One profitable trade, a screenshot of a good week, a high win rate without the size of gains and losses, or a strong result on the same data used to build the rule would not convince us much. More persuasive evidence would show what was compared in advance, include failed cases, and hold up on new data after realistic costs. Even then, conditions can change.
 
+<a name="chapter-08"></a>
+
 ## 8. Three public case studies
+
+![Illustration 8: Three public case studies](figure-08-cases.svg)
+
+*A: Crypto and oil. B: Electricity and wind. C: Losses avoided versus gains missed.*
 
 All figures below are fictional. They are not extracts from NUMFECT's private journal, strategy settings, or instructions on when to place an order.
 
@@ -182,7 +233,13 @@ Imagine testing twenty fictional opportunities. Without an extra rule, the resul
 
 For each case, write two sentences: “What did I know before the decision?” and “What did I only learn afterward?” If the second sentence changes what you are claiming the system knew earlier, the test needs a correction. Then ask what the result would have been if you had done nothing or made a simpler decision. Those three questions describe the work better than the final percentage alone.
 
+<a name="chapter-09"></a>
+
 ## 9. What you will see in our reports
+
+![Illustration 9: What you will see in our reports](figure-09-report.svg)
+
+*A good public note answers five questions, including what was not proved.*
 
 A public note should make sense without reading the code. It should answer five questions:
 
@@ -200,7 +257,13 @@ The boundary for publication is straightforward: we share questions, how we asse
 
 At this stage, the main benefit for a future user is being able to inspect a decision without opening a live account. For the project, the benefit is equally concrete: we can drop weak ideas faster and spend more time on experiments that explain something. That counts as progress even in a week when the most important conclusion is “we do not know yet.”
 
+<a name="chapter-10"></a>
+
 ## 10. Glossary and sources
+
+![Illustration 10: Glossary and sources](figure-10-glossary.svg)
+
+*Use shared definitions before comparing two reports.*
 
 | Term | Plain meaning |
 |---|---|
@@ -219,4 +282,3 @@ At this stage, the main benefit for a future user is being able to inspect a dec
 A good system should be able to answer “why?” and “what don't I know?” NUMFECT is being built so that both answers sit alongside the result.
 
 [NUMFECT on X](https://x.com/NUMFECT)
-
