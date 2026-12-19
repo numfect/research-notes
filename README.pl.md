@@ -41,6 +41,14 @@ NUMFECT powstaje po to, żeby móc wrócić właśnie do tego momentu. Chcemy zo
 
 Na razie zaczynamy od krypto i trybu **PAPER**, czyli symulacji na wirtualnych pieniądzach. Prototyp przeszedł kontrolowany cykl zakupu, sprzedaży i rozliczenia prowizji. W osobnej próbie nie otworzył pozycji na rynkach, których ta wersja nie obsługiwała. To dwa różne osiągnięcia techniczne: poprawne rozliczenie i poprawna odmowa. Żadne z nich nie mówi, że strategia jest rentowna. Nie prowadzimy w tym przewodniku handlu na żywo, nie publikujemy sygnałów i nie obiecujemy wyniku.
 
+### Aktualizacja prac · 19 grudnia 2026
+
+- **Jeden budżet dla kilku rynków.** W osobnej symulacji środki zarezerwowane przez jedną operację nie mogły zostać wydane ponownie przez drugą. Raport tylko do odczytu rozdziela wolną gotówkę od rezerw i pokazuje rezerwy według instrumentu.
+- **Bez podwójnego rozliczenia po restarcie.** W oddzielnym teście zatrzymaliśmy proces tuż po zapisie. Ponowienie tej samej operacji po wznowieniu nie dopisało drugiego rozliczenia.
+- **Cena i koszty w backteście.** Na danych syntetycznych potwierdziliśmy, że decyzja podjęta po zamknięciu świecy została wykonana po cenie otwarcia następnej, a nie po wcześniejszej cenie zamknięcia. W innym teście zakup odrzucono, bo jego całkowity koszt przekraczał dostępną gotówkę.
+
+To wyniki osobnych, kontrolowanych prób. Nie potwierdzają gotowości do handlu na żywo ani rentowności strategii. Następny krok to połączenie rezerwacji środków z otwieraniem pozycji w symulacji.
+
 Docelowy produkt ma pomagać także wtedy, gdy strategia się nie sprawdza. Jeśli odpowiedź brzmi „na tym wykresie było ładnie, ale po kosztach reguła przegrywa”, badanie nie było stratą czasu. Pozwoliło porzucić pomysł bez ryzykowania pieniędzy. To również powód, dla którego nie chcemy mierzyć postępu wyłącznie liczbą nowych wskaźników, automatyzacji czy transakcji.
 
 Rozróżniamy trzy stopnie: **obserwacja** opisuje, co się stało; **test** sprawdza jedno wyjaśnienie; **wniosek** mówi, co test naprawdę rozstrzyga. Ładna opowieść nie zastępuje testu, a poprawny technicznie test nie zastępuje przewagi. Ten dziennik jest o pytaniach i standardzie dowodu. Logika wykonania, parametry i własne materiały badawcze pozostają prywatne.
