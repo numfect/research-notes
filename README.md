@@ -38,6 +38,14 @@ NUMFECT is meant to take us back to that moment. We want to see what information
 
 For now, we are starting with crypto in **paper trading**, meaning simulation with virtual money. The prototype completed a controlled cycle of buying, selling, and accounting for fees. In a separate test, it did not open positions in markets that version could not handle. These are different technical achievements: correct settlement and a correct refusal to trade. Neither establishes that the strategy is profitable. This guide does not offer live trading, publish signals, or promise returns.
 
+### Development update · 19 December 2026
+
+- **One budget across markets.** In an isolated simulation, once one operation reserved funds, a second operation could not spend those funds again. A read-only report separates available cash from reserved funds and shows the reservations by instrument.
+- **No duplicate settlement after a restart.** In a separate test, we stopped the process just after a write. Retrying the same operation after restart did not create a second settlement.
+- **Execution price and costs in backtests.** A synthetic test confirmed that a decision made at a candle's close used the next candle's opening price, not the earlier close. Another test rejected a purchase when its total cost exceeded available cash.
+
+These are results from separate controlled tests, not evidence of profitability or readiness for live trading. The next step is to connect reservations with position opening in the simulator.
+
 The eventual product should be useful even when a strategy fails. If the answer is “it looked good on the chart, but the rule loses after costs,” the test has still done its job. It let us drop an idea without losing real money. That is also why we do not want to measure progress solely by counting new indicators, automations, or trades.
 
 We separate three things: an **observation** says what happened; a **test** checks an explanation; a **conclusion** says what the test actually resolved. A good story is no substitute for a test, and a technically successful test is no substitute for a trading edge. This notebook is about questions and standards of evidence. Execution logic, parameters, and proprietary research materials remain private.
