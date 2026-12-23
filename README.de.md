@@ -15,6 +15,7 @@ Die Datenerhebung ist noch nicht abgeschlossen. Unabhängige Validierung und ein
 
 ## Bericht und Grafiken
 
-- [Full report · English](REPORT-2026-12-23.md) · [Polski](REPORT-2026-12-23.pl.md)
+- [Full research dossier · English](README.md) · [Polski](README.pl.md)
+- [Technical results · English](REPORT-2026-12-23.md) · [Polski](REPORT-2026-12-23.pl.md)
 - [Charts · English](CHARTS.md) · [Polski](CHARTS.pl.md)
 
