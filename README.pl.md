@@ -1,59 +1,69 @@
-# NUMFECT / RAVEXIS — raport inżyniersko-badawczy
+# NUMFECT / RAVEXIS
 
 [English](README.md) · **Polski** · [Español](README.es.md) · [Português (Brasil)](README.pt-br.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-cn.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Kiswahili](README.sw.md) · [isiZulu](README.zu.md)
 
-**Raport nr NR-2026-12-23 · rewizja 2.0 · status LAB/PAPER · przewaga niepotwierdzona**
+**NR-2026-12-23 | Rewizja 3.0 | LAB / PAPER | 23.12.2026**
 
-[Raport techniczny i metodyka](REPORT-2026-12-23.pl.md) · [Wykresy F01–F04](CHARTS.pl.md) · [Dane zbiorcze](research-evidence-20261223.json) · [Weryfikator publicznych danych](verify_public_report.py)
+[Wyniki i metodyka](REPORT-2026-12-23.pl.md) · [Wykresy F01–F04](CHARTS.pl.md) · [Dane](research-evidence-20261223.json) · [Weryfikacja](verify_public_report.py)
 
-## 1. Stan dowodów
+## 01 — REJESTR POMIARÓW
 
-| ID | Obiekt pomiaru | Wynik | Ocena |
+| ID | Pomiar | Wynik | Status |
 |---|---|---:|---|
-| E01 | Zbieranie historii Spot (migawka 16:51:44 CET) | 2 045 973 świec; 2206/4446 bloków | Niezakończone |
-| E02 | Kwalifikowane godziny próby zbierania | 46/46, p95 = 15,202 s | PASS w zakresie próby |
-| E03 | Integralność i odtworzenie migawki | PASS | Kontrolowany restart serwera: niewykonany |
-| E04 | Wybrany zestaw testów LAB | 427/427, ponowienie 30,577 s | Autorski PASS; niezależna weryfikacja oczekuje |
-| E05 | Osobny BTC PAPER | 18/18 rozliczonych, 0 zleceń giełdowych | Techniczny pomiar rozliczeń, nie wynik finansowy |
-| E06 | Historyczne odtworzenie decyzji | Wyniki dodatnie i ujemne po modelowych kosztach | EDGE NOT CONFIRMED |
+| E01 | Zapisane świece Spot 1 h, 16:51:44 CET | 2 045 973 | Kolekcja w toku |
+| E02 | Obsłużone bloki / plan | 2206 / 4446 (49,62%) | Niepełne pokrycie |
+| E03 | Kwalifikowane godziny próby zbierania | 46 / 46 | PASS |
+| E04 | Opóźnienie kolekcji p95 / limit | 15,202 / 60 s | PASS |
+| E05 | Integrity check / odtworzenie migawki | 2 / 2 | PASS |
+| E06 | Wybrane testy offline LAB | 427 / 427 | Autorski PASS; QA niezależne oczekuje |
+| E07 | Czas wybranego zestawu testów | 30,577 s | Pomiar LAB |
+| E08 | Świece BTC PAPER, 16:07 CET | 161 | Pomiar |
+| E09 | Rozliczone decyzje PAPER | 18 / 18 | 0 oczekujących |
+| E10 | Zlecenia giełdowe w tych próbach | 0 | PAPER/LAB |
+| E11 | Kontrole publicznych agregatów | 9 / 9 | PASS spójności |
+| E12 | Kwalifikacja przewagi | NIEPOTWIERDZONA | BLOCK |
 
-Powyższe dowody dotyczą różnego zakresu i czasu. Nie sumujemy ich jako jednego wyniku kwalifikacji systemu.
+## 02 — DANE
 
-## 2. F01 — postęp i kompletność danych
+| Kategoria | Liczba |
+|---|---:|
+| Aktywne pary w planie | 494 |
+| Pełne bloki | 2090 |
+| Częściowe bloki | 34 |
+| Bloki bez danych | 82 |
+| Oczekujące bloki | 2240 |
+| Planowany maksymalny wolumen 365 dni × 24 h × 494 | 4 327 440 świec |
 
-![F01: rzeczywisty przebieg i stany bloków](analysis-20261223-collection-pl.png)
+![F01 — pomiary postępu i podział bloków](analysis-20261223-collection-pl.png)
 
-**Wniosek:** po wznowieniu liczba zapisanych świec rośnie. 49,62% oznacza obsłużone bloki, w tym 34 częściowe i 82 bez danych; nie oznacza 49,62% pełnego pokrycia historii. 2240 bloków oczekuje.
+![F02 — p95 względem limitu](analysis-20261223-latency-pl.png)
 
-## 3. F02 — terminowość kontrolowanej próby
+## 03 — WYNIKI HISTORYCZNE I KOSZTY
 
-![F02: p95 = 15,202 s wobec limitu 60 s](analysis-20261223-latency-pl.png)
+BTC Spot, 2026; 7944 obserwacje oceny, horyzont 1 h, nominalnie 50 PLN / wejście, 1×, bez kapitalizacji.
 
-**Wniosek:** zmierzony percentyl p95 mieścił się w przyjętym limicie protokołu, 46/46 godzin terminowo. To krótka próba kolekcji; sam wynik nie dowodzi niezawodności długoterminowej ani gotowości do handlu.
+| Wariant | Wejścia | Brutto PLN | Netto 10 pb | Netto 20 pb |
+|---|---:|---:|---:|---:|
+| Cena | 30 | +3,34 | +1,84 | +0,34 |
+| Cena + kalendarz | 38 | −0,73 | −2,63 | −4,53 |
+| WAIT | 0 | 0,00 | 0,00 | 0,00 |
 
-## 4. F03 — wrażliwość wyniku na koszty, BTC 2026
+![F03 — wynik przy 0, 10 i 20 pb](analysis-20261223-cost-pl.png)
 
-![F03: hipotetyczne wyniki przy 0, 10 i 20 pb](analysis-20261223-cost-pl.png)
+![F04 — wyniki 2 h w osobnych zbiorach 2025 i 2026](analysis-20261223-context-pl.png)
 
-**Wniosek:** model cenowy uzyskał +1,84 zł przy 10 pb i +0,34 zł przy 20 pb. Wariant z kalendarzem był ujemny już przed kosztami. Wspólny zbiór 7944 obserwacji, odpowiednio 30 i 38 hipotetycznych wejść przy 50 zł nominale. Wykres nie jest wynikiem portfela, a okres był używany rozwojowo. Brak potwierdzonej przewagi.
+**Wszystkie wyniki pieniężne: hipotetyczne, po modelowych kosztach, nie wynik portfela.** Dane użyte rozwojowo. Bez gwarancji zysku, bez realnych zleceń, bez niezależnej kwalifikacji przewagi.
 
-## 5. F04 — wyniki negatywne, dwa odrębne zbiory
+## 04 — TESTY I OGRANICZENIA
 
-![F04: porównanie wyniku przy dwóch kosztach, dwa oddzielne zbiory](analysis-20261223-context-pl.png)
+| Kryterium | Wynik |
+|---|---|
+| Walidacja zakresu świec | PASS w testowanym zakresie |
+| Trwały zapis decyzji i rozliczenia | PASS w testowanym zakresie |
+| Odrzucenie zakupu ponad dostępną gotówkę w symulacji | PASS |
+| Niezależny audyt całego silnika | PENDING |
+| Próba kontrolowanego restartu serwera | NOT RUN |
+| Pełna historia i kwalifikacja uczenia | PENDING |
+| REAL / LIVE | BLOCK |
 
-**Wniosek:** wszystkie pokazane warianty 2 h były ujemne po założonych kosztach. Różne próbki nie są jednym eksperymentem; wynik nie dowodzi, że każdy możliwy model jest nierentowny.
-
-## 6. Następne decyzje badawcze
-
-- **Dane:** ukończenie i audyt bieżącej historii, jawne luki, następnie Futures i porównania między giełdami.
-- **Walidacja:** podział chronologiczny, zamrożenie hipotez, test poza próbą, kontrola wielokrotnych porównań, koszty i latencja, benchmark WAIT, ograniczenia kapitału w oddzielnym modelu portfela.
-- **Horyzonty:** od sekund do miesięcy, niezależne hipotezy i okresy rozliczeń. Badanie interakcji krypto/Forex/indeksy i zmian strukturalnych jest planem, nie potwierdzonym wynikiem.
-- **Bramka:** brak kwalifikacji realnego handlu; niezależne QA i rzeczywista kwalifikacja przewagi wymagane przed promocją modelu.
-
-## 7. Sprawdzalność publicznego raportu
-
-`python verify_public_report.py` uruchamia 9 kontroli spójności opublikowanych agregatów: liczniki, kolejność obserwacji, arytmetykę opłat i wyniki syntetyczne. Sprawdzian nie odtwarza prywatnego silnika ani surowych danych.
-
-[Pełna metodyka, wyniki liczbowe i ograniczenia](REPORT-2026-12-23.pl.md) · [Poprzedni przewodnik badawczy](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/README.pl.md)
-
-Dokumentacja badawcza, nie rekomendacja inwestycyjna. Prywatne źródła, konfiguracje, logi i dane dostępowe nie są publikowane.
+[Pełny rejestr wyników](REPORT-2026-12-23.pl.md) · [Weryfikator publicznych danych: 9/9](verify_public_report.py)

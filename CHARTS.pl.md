@@ -1,4 +1,4 @@
-# Wykresy techniczne · NR-2026-12-23, rewizja 2.0
+# Wykresy techniczne · NR-2026-12-23, rewizja 3.0
 
 [Strona główna](README.pl.md) · [English](CHARTS.md) · [Metoda i wyniki liczbowe](REPORT-2026-12-23.pl.md) · [Dane źródłowe raportu](research-evidence-20261223.json)
 
@@ -29,4 +29,3 @@ Suma hipotetycznych wyników przy stałym nominale, bez kapitalizacji. Dane wyko
 
 Dwa oddzielne zbiory oceny. Liczby w nawiasach oznaczają hipotetyczne wejścia, nie niezależne transakcje. Przewaga niepotwierdzona.
 
-[Archiwalne wykresy edukacyjne (dane fikcyjne)](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/CHARTS.pl.md)

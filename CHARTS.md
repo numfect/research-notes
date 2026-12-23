@@ -1,4 +1,4 @@
-# Technical figures · NR-2026-12-23, revision 2.0
+# Technical figures · NR-2026-12-23, revision 3.0
 
 [Home](README.md) · [Polski](CHARTS.pl.md) · [Method and numerical results](REPORT-2026-12-23.md) · [Source aggregates](research-evidence-20261223.json)
 
@@ -29,4 +29,3 @@ Hypothetical sums at fixed notional without compounding. The sample was reused i
 
 Two separate evaluation samples. Counts in parentheses are hypothetical entries, not independent trades. No evidence of confirmed edge.
 
-[Archived educational figures (fictional data)](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/CHARTS.md)
