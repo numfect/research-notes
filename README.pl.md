@@ -1,60 +1,59 @@
-# NUMFECT × RAVEXIS
+# NUMFECT / RAVEXIS — raport inżyniersko-badawczy
 
 [English](README.md) · **Polski** · [Español](README.es.md) · [Português (Brasil)](README.pt-br.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-cn.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Kiswahili](README.sw.md) · [isiZulu](README.zu.md)
 
-![NUMFECT / RAVEXIS — badania i symulacje](research-20261223-cover.svg)
+**Raport nr NR-2026-12-23 · rewizja 2.0 · status LAB/PAPER · przewaga niepotwierdzona**
 
-**Brak pozycji to też pozycja.**
+[Raport techniczny i metodyka](REPORT-2026-12-23.pl.md) · [Wykresy F01–F04](CHARTS.pl.md) · [Dane zbiorcze](research-evidence-20261223.json) · [Weryfikator publicznych danych](verify_public_report.py)
 
-NUMFECT to rozwijane środowisko badawcze do rejestrowania danych rynkowych, testowania decyzji i rozliczania symulacji. RAVEXIS to warstwa badawcza projektowana do uczenia się z historii i nowych obserwacji. Nie oferujemy sygnałów inwestycyjnych, nie prowadzimy tu rzeczywistego handlu i nie obiecujemy zysków.
+## 1. Stan dowodów
 
-[**Raport badań i testów · 23 grudnia 2026**](REPORT-2026-12-23.pl.md) · [Galeria wykresów](CHARTS.pl.md) · [Dane liczbowe raportu](research-evidence-20261223.json) · [Archiwalny przewodnik](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/README.pl.md)
+| ID | Obiekt pomiaru | Wynik | Ocena |
+|---|---|---:|---|
+| E01 | Zbieranie historii Spot (migawka 16:51:44 CET) | 2 045 973 świec; 2206/4446 bloków | Niezakończone |
+| E02 | Kwalifikowane godziny próby zbierania | 46/46, p95 = 15,202 s | PASS w zakresie próby |
+| E03 | Integralność i odtworzenie migawki | PASS | Kontrolowany restart serwera: niewykonany |
+| E04 | Wybrany zestaw testów LAB | 427/427, ponowienie 30,577 s | Autorski PASS; niezależna weryfikacja oczekuje |
+| E05 | Osobny BTC PAPER | 18/18 rozliczonych, 0 zleceń giełdowych | Techniczny pomiar rozliczeń, nie wynik finansowy |
+| E06 | Historyczne odtworzenie decyzji | Wyniki dodatnie i ujemne po modelowych kosztach | EDGE NOT CONFIRMED |
 
-## 01 / Dane: budujemy bibliotekę rynku
+Powyższe dowody dotyczą różnego zakresu i czasu. Nie sumujemy ich jako jednego wyniku kwalifikacji systemu.
 
-![Postęp kolekcji: 2 045 973 świec, 2206 z 4446 bloków](research-20261223-collection-pl.svg)
+## 2. F01 — postęp i kompletność danych
 
-*Migawka z 23.12, 16:51 CET. 49,6% dotyczy obsłużonych bloków, a nie procentu wszystkich możliwych świec. Zbieranie nieukończone.*
+![F01: rzeczywisty przebieg i stany bloków](analysis-20261223-collection-pl.png)
 
-Pierwszy etap obejmuje 494 aktywne pary Spot i roczne okna godzinowe. W następnych etapach planowane są dane Futures, inne giełdy i dłuższa historia. Brak danych, różne czasy notowań i zakresy muszą pozostać widoczne w raportach.
+**Wniosek:** po wznowieniu liczba zapisanych świec rośnie. 49,62% oznacza obsłużone bloki, w tym 34 częściowe i 82 bez danych; nie oznacza 49,62% pełnego pokrycia historii. 2240 bloków oczekuje.
 
-## 02 / Dowody: co rzeczywiście przetestowaliśmy
+## 3. F02 — terminowość kontrolowanej próby
 
-![427/427 wybranych testów offline, 46/46 godzin terminowo, 18/18 decyzji PAPER rozliczonych, 0 zleceń](research-20261223-evidence-pl.svg)
+![F02: p95 = 15,202 s wobec limitu 60 s](analysis-20261223-latency-pl.png)
 
-| Próba | Wynik | Co potwierdza |
-|---|---:|---|
-| Wybrane testy offline LAB, 23.12 | 427/427 | Autorska ponowna regresja, w tym walidacja okien, dziennik i rozliczanie. |
-| Kontrolowana próba zbierania danych 1h | 46/46 godzin | Wszystkie kwalifikowane godziny terminowo, p95 15,2 s; kopia odtworzona. |
-| Oddzielny BTC PAPER | 18/18 rozliczeń | 161 świec w raporcie i zero oczekujących. |
-| Zlecenia giełdowe w tych próbach | 0 | Tryb badawczy, bez rzeczywistych zleceń. |
+**Wniosek:** zmierzony percentyl p95 mieścił się w przyjętym limicie protokołu, 46/46 godzin terminowo. To krótka próba kolekcji; sam wynik nie dowodzi niezawodności długoterminowej ani gotowości do handlu.
 
-Są to oddzielne pomiary, nie jeden wspólny test ani certyfikat. Niezależny odbiór techniczny i kwalifikacja przewagi pozostają otwarte.
+## 4. F03 — wrażliwość wyniku na koszty, BTC 2026
 
-## 03 / Wynik badań: liczą się koszty, także porażki
+![F03: hipotetyczne wyniki przy 0, 10 i 20 pb](analysis-20261223-cost-pl.png)
 
-![Symulowane wyniki BTC 2026 po kosztach: +1,84/+0,34 PLN i -2,63/-4,53 PLN, WAIT 0](research-20261223-replay-pl.svg)
+**Wniosek:** model cenowy uzyskał +1,84 zł przy 10 pb i +0,34 zł przy 20 pb. Wariant z kalendarzem był ujemny już przed kosztami. Wspólny zbiór 7944 obserwacji, odpowiednio 30 i 38 hipotetycznych wejść przy 50 zł nominale. Wykres nie jest wynikiem portfela, a okres był używany rozwojowo. Brak potwierdzonej przewagi.
 
-Na 7 944 godzinach historycznych obserwacji BTC w 2026 r. jeden wariant cenowy uzyskał +1,84 PLN przy bazowym modelu kosztów, ale po zaostrzeniu kosztów tylko +0,34 PLN. Wariant cena + kalendarz był ujemny. WAIT = 0 PLN.
+## 5. F04 — wyniki negatywne, dwa odrębne zbiory
 
-To suma fikcyjnych pozycji o równym nominale 50 PLN, bez dźwigni i kapitalizacji; nie jest to wynik portfela, konta ani rzeczywistych transakcji. **Przewaga niepotwierdzona.** Dane służyły pracom rozwojowym i nie stanowią ostatecznego niezależnego sprawdzianu.
+![F04: porównanie wyniku przy dwóch kosztach, dwa oddzielne zbiory](analysis-20261223-context-pl.png)
 
-## 04 / Dokąd zmierzamy
+**Wniosek:** wszystkie pokazane warianty 2 h były ujemne po założonych kosztach. Różne próbki nie są jednym eksperymentem; wynik nie dowodzi, że każdy możliwy model jest nierentowny.
 
-![Plan horyzontów RAVEXIS od sekund do miesięcy](research-20261223-horizons-pl.svg)
+## 6. Następne decyzje badawcze
 
-1. **Dane:** rozszerzanie zweryfikowanej historii Spot → Futures → kolejne giełdy; porównywalny czas, instrumenty, koszty i kompletność.
-2. **Badania wielorynkowe:** relacje między krypto, walutami, indeksami oraz wybranymi wskaźnikami makro. Poszukiwanie powtarzalnych anomalii, a nie zakładanie przewagi.
-3. **RAVEXIS / ASSET:** odrębne hipotezy krótkiego i długiego horyzontu, z momentem ważności i późniejszym rozliczeniem; uczenie na zweryfikowanych porcjach i niezależna kwalifikacja.
-4. **Jakość:** podział chronologiczny, koszty, stres, porównanie do WAIT, kontrola danych przyszłych. Brak wdrożenia i handlu na żywo przed odrębnymi etapami odbioru.
+- **Dane:** ukończenie i audyt bieżącej historii, jawne luki, następnie Futures i porównania między giełdami.
+- **Walidacja:** podział chronologiczny, zamrożenie hipotez, test poza próbą, kontrola wielokrotnych porównań, koszty i latencja, benchmark WAIT, ograniczenia kapitału w oddzielnym modelu portfela.
+- **Horyzonty:** od sekund do miesięcy, niezależne hipotezy i okresy rozliczeń. Badanie interakcji krypto/Forex/indeksy i zmian strukturalnych jest planem, nie potwierdzonym wynikiem.
+- **Bramka:** brak kwalifikacji realnego handlu; niezależne QA i rzeczywista kwalifikacja przewagi wymagane przed promocją modelu.
 
-*To plan badań, nie lista wdrożonych funkcji. Aktualnie kolekcja danych nie oznacza samodzielnego, potwierdzonego treningu ani rentowności.*
+## 7. Sprawdzalność publicznego raportu
 
-## 05 / Czytaj więcej
+`python verify_public_report.py` uruchamia 9 kontroli spójności opublikowanych agregatów: liczniki, kolejność obserwacji, arytmetykę opłat i wyniki syntetyczne. Sprawdzian nie odtwarza prywatnego silnika ani surowych danych.
 
-- [Raport techniczny – źródła, ograniczenia i dane testów](REPORT-2026-12-23.pl.md)
-- [Galeria aktualnych i edukacyjnych wykresów](CHARTS.pl.md)
-- [Przewodnik badawczy z 19.12 – zachowany w historii](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/README.pl.md)
-- [NUMFECT na X](https://x.com/NUMFECT)
+[Pełna metodyka, wyniki liczbowe i ograniczenia](REPORT-2026-12-23.pl.md) · [Poprzedni przewodnik badawczy](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/README.pl.md)
 
-Repozytorium dokumentacyjne. Kod silnika, parametry decyzyjne, ustawienia kont, dane dostępowe i prywatne pliki nie są publikowane. Informacja edukacyjna, nie rekomendacja inwestycyjna.
+Dokumentacja badawcza, nie rekomendacja inwestycyjna. Prywatne źródła, konfiguracje, logi i dane dostępowe nie są publikowane.

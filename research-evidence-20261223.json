@@ -7,7 +7,44 @@
     "complete": 2090,
     "partial": 34,
     "no_data": 82,
-    "pending": 2240
+    "pending": 2240,
+    "observations": [
+      {
+        "cet": "2026-12-23T15:44:28+01:00",
+        "saved_candles": 1648864,
+        "processed_blocks": 1773
+      },
+      {
+        "cet": "2026-12-23T16:20:48+01:00",
+        "saved_candles": 1665481,
+        "processed_blocks": 1790
+      },
+      {
+        "cet": "2026-12-23T16:26:55+01:00",
+        "saved_candles": 1736066,
+        "processed_blocks": 1873
+      },
+      {
+        "cet": "2026-12-23T16:34:21+01:00",
+        "saved_candles": 1824855,
+        "processed_blocks": 1973
+      },
+      {
+        "cet": "2026-12-23T16:41:44+01:00",
+        "saved_candles": 1922215,
+        "processed_blocks": 2073
+      },
+      {
+        "cet": "2026-12-23T16:49:08+01:00",
+        "saved_candles": 2013933,
+        "processed_blocks": 2173
+      },
+      {
+        "cet": "2026-12-23T16:51:44+01:00",
+        "saved_candles": 2045973,
+        "processed_blocks": 2206
+      }
+    ]
   },
   "paper": {
     "snapshot": "2026-12-23T15:07:39Z",
@@ -22,12 +59,15 @@
     "on_time": 46,
     "missing": 0,
     "p95_seconds": 15.202,
-    "candles": 141
+    "candles": 141,
+    "timing_threshold_seconds": 60,
+    "controlled_restart": "not_performed"
   },
   "lab": {
     "selected_tests": 427,
     "passed": 427,
-    "independent_review": "pending"
+    "independent_review": "pending",
+    "rerun_seconds": 30.577
   },
   "examples": {
     "notional_pln": 50,
@@ -60,6 +100,109 @@
       "net_pln": -2.63,
       "stress_net_pln": -4.53
     },
-    "status": "edge_not_confirmed"
-  }
+    "status": "edge_not_confirmed",
+    "replay_cases": [
+      {
+        "variant": "Context 24 h",
+        "scope": "REUSED_2026_2H",
+        "evaluation_cases": 993,
+        "horizon_hours": 2,
+        "entries": 121,
+        "gross_pln": "-11.89",
+        "net_10bps_pln": "-17.94",
+        "net_20bps_pln": "-23.99",
+        "drawdown_20bps_pln": "24.46"
+      },
+      {
+        "variant": "Context 6 h",
+        "scope": "REUSED_2026_2H",
+        "evaluation_cases": 993,
+        "horizon_hours": 2,
+        "entries": 8,
+        "gross_pln": "-2.29",
+        "net_10bps_pln": "-2.69",
+        "net_20bps_pln": "-3.09",
+        "drawdown_20bps_pln": "3.94"
+      },
+      {
+        "variant": "Context 72 h",
+        "scope": "REUSED_2026_2H",
+        "evaluation_cases": 993,
+        "horizon_hours": 2,
+        "entries": 153,
+        "gross_pln": "-7.74",
+        "net_10bps_pln": "-15.39",
+        "net_20bps_pln": "-23.04",
+        "drawdown_20bps_pln": "23.51"
+      },
+      {
+        "variant": "Calendar only (WAIT)",
+        "scope": "REUSED_2026_1H",
+        "evaluation_cases": 7944,
+        "horizon_hours": 1,
+        "entries": 0,
+        "gross_pln": "0.00",
+        "net_10bps_pln": "0.00",
+        "net_20bps_pln": "0.00",
+        "drawdown_20bps_pln": "0.00"
+      },
+      {
+        "variant": "Price only",
+        "scope": "REUSED_2026_1H",
+        "evaluation_cases": 7944,
+        "horizon_hours": 1,
+        "entries": 30,
+        "gross_pln": "3.34",
+        "net_10bps_pln": "1.84",
+        "net_20bps_pln": "0.34",
+        "drawdown_20bps_pln": "3.25"
+      },
+      {
+        "variant": "Price + calendar",
+        "scope": "REUSED_2026_1H",
+        "evaluation_cases": 7944,
+        "horizon_hours": 1,
+        "entries": 38,
+        "gross_pln": "-0.73",
+        "net_10bps_pln": "-2.63",
+        "net_20bps_pln": "-4.53",
+        "drawdown_20bps_pln": "6.62"
+      },
+      {
+        "variant": "Trade-flow only",
+        "scope": "DEVELOPMENT_2025_2H",
+        "evaluation_cases": 406,
+        "horizon_hours": 2,
+        "entries": 32,
+        "gross_pln": "0.12",
+        "net_10bps_pln": "-1.48",
+        "net_20bps_pln": "-3.08",
+        "drawdown_20bps_pln": "3.16"
+      },
+      {
+        "variant": "Price only",
+        "scope": "DEVELOPMENT_2025_2H",
+        "evaluation_cases": 406,
+        "horizon_hours": 2,
+        "entries": 79,
+        "gross_pln": "-1.63",
+        "net_10bps_pln": "-5.58",
+        "net_20bps_pln": "-9.53",
+        "drawdown_20bps_pln": "9.53"
+      },
+      {
+        "variant": "Price + trade-flow",
+        "scope": "DEVELOPMENT_2025_2H",
+        "evaluation_cases": 406,
+        "horizon_hours": 2,
+        "entries": 113,
+        "gross_pln": "-1.92",
+        "net_10bps_pln": "-7.57",
+        "net_20bps_pln": "-13.22",
+        "drawdown_20bps_pln": "13.22"
+      }
+    ]
+  },
+  "report_version": "2.0",
+  "publication_scope": "sanitized project-authored aggregates; not an independent audit"
 }

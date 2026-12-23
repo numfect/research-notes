@@ -2,17 +2,15 @@
 
 [English](README.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-br.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · **বাংলা** · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-cn.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Kiswahili](README.sw.md) · [isiZulu](README.zu.md)
 
-![NUMFECT / RAVEXIS](research-20261223-cover.svg)
-
 ## বাজার গবেষণা · ২৩ ডিসেম্বর ২০২৬
 
 NUMFECT বাজারের তথ্য সংগ্রহ করে এবং সিমুলেশনে সিদ্ধান্ত পরীক্ষা করে। RAVEXIS উন্নয়নাধীন গবেষণা স্তর।
 
-![Market collection progress](research-20261223-collection-en.svg)
+![F01: measured data collection](analysis-20261223-collection-en.png)
 
 পরিমাপ: ২০ লক্ষের বেশি ঘণ্টাভিত্তিক ক্যান্ডেল; নির্বাচিত ৪২৭/৪২৭ অফলাইন পরীক্ষা সফল; ১৮/১৮ PAPER সিদ্ধান্ত নিষ্পত্তি; এই পরীক্ষায় কোনো বাস্তব অর্ডার নেই।
 
-![Technical evidence](research-20261223-evidence-en.svg)
+![F02: measured collection latency](analysis-20261223-latency-en.png)
 
 তথ্য সংগ্রহ অসম্পূর্ণ; স্বাধীন যাচাই এবং পরিসংখ্যানগত সুবিধা নিশ্চিত নয়।
 

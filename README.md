@@ -1,60 +1,59 @@
-# NUMFECT × RAVEXIS
+# NUMFECT / RAVEXIS — engineering research report
 
 **English** · [Polski](README.pl.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-br.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-cn.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Kiswahili](README.sw.md) · [isiZulu](README.zu.md)
 
-![NUMFECT / RAVEXIS — research, PAPER and LAB](research-20261223-cover.svg)
+**Report NR-2026-12-23 · revision 2.0 · LAB/PAPER · edge not confirmed**
 
-**No position is a position.**
+[Technical report and methodology](REPORT-2026-12-23.md) · [Figures F01–F04](CHARTS.md) · [Aggregate data](research-evidence-20261223.json) · [Public evidence verifier](verify_public_report.py)
 
-NUMFECT is a developing research environment for recording markets, testing decisions and settling simulations. RAVEXIS is the research layer designed to learn from historical and new observations. This is not a signal service, live-trading product, or promise of returns.
+## 1. Evidence register
 
-[**Research and test report · 23 December 2026**](REPORT-2026-12-23.md) · [Chart gallery](CHARTS.md) · [Report data](research-evidence-20261223.json) · [Archived research guide](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/README.md)
+| ID | Measurement | Result | Assessment |
+|---|---|---:|---|
+| E01 | Spot history collection (16:51:44 CET snapshot) | 2,045,973 candle records; 2,206/4,446 blocks | Incomplete |
+| E02 | Eligible hourly collection checks | 46/46, p95 = 15.202 s | PASS within trial scope |
+| E03 | Snapshot integrity and restoration | PASS | Controlled server restart not performed |
+| E04 | Selected LAB test suite | 427/427, rerun 30.577 s | Developer PASS; independent review pending |
+| E05 | Separate BTC PAPER stream | 18/18 settled, 0 exchange orders | Technical settlement observation, not financial return |
+| E06 | Historical decision replays | Positive and negative hypothetical results after modeled costs | EDGE NOT CONFIRMED |
 
-## 01 / Data: building a market library
+The evidence items are measured over different scopes and time windows. They are not combined into a single readiness score.
 
-![Collection: 2,045,973 candle records; 2,206 of 4,446 blocks processed](research-20261223-collection-en.svg)
+## 2. F01 — observed data progress and coverage
 
-*Snapshot, 23 Dec, 16:51 CET. 49.6% is the share of blocks processed, not the share of all possible candles. Collection is incomplete.*
+![F01: observed records and block status](analysis-20261223-collection-en.png)
 
-The first stage covers 494 active Spot pairs and one-year hourly windows. Futures, additional venues and longer histories are planned. Missing data, market listings and the actual available coverage must remain explicit.
+**Interpretation:** saved records increased after resumption. 49.62% refers to processed blocks, including 34 partial and 82 no-data blocks. It is not complete historical coverage. 2,240 blocks remain pending.
 
-## 02 / Evidence: what has actually been tested
+## 3. F02 — timing in the controlled collection trial
 
-![427/427 selected offline tests, 46/46 timely hourly observations, 18/18 PAPER decisions settled, zero exchange orders](research-20261223-evidence-en.svg)
+![F02: p95 15.202 s against 60 s criterion](analysis-20261223-latency-en.png)
 
-| Test | Result | What it establishes |
-|---|---:|---|
-| Selected offline LAB tests, 23 Dec | 427/427 | Developer rerun, including data-window validation, journaling and settlement. |
-| Controlled hourly data-collection trial | 46/46 eligible hours | All timely, p95 15.2 s; snapshot restoration passed. |
-| Separate BTC PAPER stream | 18/18 settled | 161 candles in the report, zero pending decisions. |
-| Exchange orders in these runs | 0 | Research-only operation, no real orders. |
+**Interpretation:** measured p95 met the protocol threshold, and 46/46 eligible observations were timely. A short collection trial does not establish long-term reliability or live trading readiness.
 
-These are separate measurements, not one end-to-end certification. Independent technical review and qualification of a trading edge remain open.
+## 4. F03 — sensitivity to modeled costs, BTC 2026
 
-## 03 / Research: costs matter, including negative results
+![F03: hypothetical results at 0, 10 and 20 bps](analysis-20261223-cost-en.png)
 
-![2026 BTC historical replay after modeled costs: +1.84/+0.34 PLN and -2.63/-4.53 PLN; WAIT 0](research-20261223-replay-en.svg)
+**Interpretation:** the price-only variant returned a hypothetical +1.84 PLN at 10 bps and +0.34 PLN at 20 bps. The calendar variant was negative before costs. The shared sample is 7,944 observations; 30 and 38 hypothetical entries, respectively, at PLN 50 notional. Not a portfolio return; the sample was reused in development. Edge not confirmed.
 
-On 7,944 hourly historical BTC observations in 2026, a price-only variant returned a hypothetical +1.84 PLN under base modeled costs, shrinking to +0.34 PLN under stressed costs. A price-plus-calendar variant was negative. WAIT = 0 PLN.
+## 5. F04 — negative results, two distinct evaluation samples
 
-These are sums of independent hypothetical 50 PLN positions, without leverage or compounding; not portfolio performance, an account balance or real trades. **Edge not confirmed.** The data have been used in development and do not constitute a final untouched independent evaluation.
+![F04: cost sensitivity of two-hour replays on separate samples](analysis-20261223-context-en.png)
 
-## 04 / Where we are going
+**Interpretation:** all shown two-hour variants were negative under the assumed costs. The samples are separate, not one experiment; this does not establish that every possible model loses.
 
-![RAVEXIS research roadmap: seconds to months](research-20261223-horizons-en.svg)
+## 6. Research decisions and gates
 
-1. **Data:** validated Spot history → Futures → additional venues, with comparable timestamps, instruments, costs and coverage.
-2. **Cross-market research:** relationships between crypto, FX, indices and selected macro variables. Look for repeatable anomalies rather than assume an edge.
-3. **RAVEXIS / ASSET:** separate short- and long-horizon hypotheses, explicit validity windows and later outcomes; learning on verified batches and independent qualification.
-4. **Quality:** chronological splits, costs, stress, WAIT comparison and protection against future-data leakage. No live deployment or trading before separate qualification.
+- **Data:** finish and audit the current history, record gaps, then expand to Futures and cross-venue comparisons.
+- **Validation:** chronological split, frozen hypotheses, untouched evaluation, multiple-testing controls, modeled costs and latency, WAIT benchmark, separate portfolio cash and risk constraints.
+- **Horizons:** seconds through months, independent hypotheses and outcome windows. Cross-market relationships and possible market-structure shifts are research questions, not established results.
+- **Gate:** no live trading qualification; independent QA and edge validation required before model promotion.
 
-*This is a research roadmap, not a list of deployed features. Collecting data does not establish autonomous model training or profitability.*
+## 7. Public report verification
 
-## 05 / Explore
+Run `python verify_public_report.py` for nine checks of the published aggregates, including block accounting, ordered observations, cost arithmetic and synthetic outcomes. It does not reproduce the proprietary engine or raw data.
 
-- [Technical report – evidence, limits and measurements](REPORT-2026-12-23.md)
-- [Current and educational chart gallery](CHARTS.md)
-- [Research guide from 19 Dec – preserved in history](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/README.md)
-- [NUMFECT on X](https://x.com/NUMFECT)
+[Detailed methodology, results and limitations](REPORT-2026-12-23.md) · [Previous research guide](https://github.com/numfect/research-notes/blob/847c054376a5d981a124ea3b4c9232e2e9bf639c/README.md)
 
-Documentation-only repository. Engine code, decision parameters, account settings, credentials and private files are not published. Educational research, not investment advice.
+Research documentation, not investment advice. Private source code, configuration, logs and credentials are not published.
