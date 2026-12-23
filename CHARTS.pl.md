@@ -1,8 +1,19 @@
-# NUMFECT | Galeria wykresów
+# NUMFECT | Wykresy i dowody
 
-[Charts in English](CHARTS.md) · **Polski** · [Przewodnik badawczy](README.pl.md)
+[English](CHARTS.md) · **Polski** · [Strona projektu](README.pl.md) · [Raport](REPORT-2026-12-23.pl.md)
 
-Sześć ilustracji edukacyjnych na **fikcyjnych danych**. Pokazujemy, jak czytać wynik testu, nie wyniki naszego silnika. Nie ujawniamy kodu, faktycznie obserwowanych instrumentów ani godzin, reguł wykonania czy prywatnych danych.
+## Wyniki i plan · 23.12.2026
+
+![Postęp historii](research-20261223-collection-pl.svg)
+![Dowody techniczne](research-20261223-evidence-pl.svg)
+![Odtworzenie historyczne BTC — wyniki hipotetyczne](research-20261223-replay-pl.svg)
+![Plan badań — horyzonty](research-20261223-horizons-pl.svg)
+
+Pierwsze dwa wykresy: pomiary procesu i testów. Trzeci: hipotetyczne wyniki na historycznych danych, nie wynik realny. Czwarty: plan, niewdrożony. [Metoda i ograniczenia](REPORT-2026-12-23.pl.md).
+
+## Przewodnik edukacyjny — sześć fikcyjnych przykładów
+
+Poniższe zachowane ilustracje pokazują, jak czytać testy, nie jak działał rzeczywisty portfel.
 
 ## 1. Który rynek ruszył pierwszy?
 

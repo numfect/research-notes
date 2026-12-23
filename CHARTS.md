@@ -1,8 +1,19 @@
-# NUMFECT | Chart gallery
+# NUMFECT | Charts and evidence
 
-**English** · [Wykresy po polsku](CHARTS.pl.md) · [Research guide and 20 language editions](README.md)
+**English** · [Polski](CHARTS.pl.md) · [Project home](README.md) · [Report](REPORT-2026-12-23.md)
 
-These are six educational illustrations with **fictional data**. They show how we would explain a test, not how our system has performed. This gallery does not reveal the source code, actual instruments or trading schedules, execution rules, or private test results.
+## Evidence and roadmap · 23 December 2026
+
+![Historical collection progress](research-20261223-collection-en.svg)
+![Technical evidence](research-20261223-evidence-en.svg)
+![Exploratory historical replay — hypothetical results](research-20261223-replay-en.svg)
+![Research roadmap — horizons](research-20261223-horizons-en.svg)
+
+First two: measured collection and technical tests. Third: hypothetical results on historical data, not real performance. Fourth: planned research, not deployed. [Method and limitations](REPORT-2026-12-23.md).
+
+## Educational guide — six fictional examples
+
+The retained illustrations below explain how to interpret a test, not actual portfolio performance.
 
 ## 1. Which market moved first?
 

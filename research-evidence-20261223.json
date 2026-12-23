@@ -1,0 +1,65 @@
+{
+  "market": {
+    "snapshot": "2026-12-23T15:51:44Z",
+    "candles": 2045973,
+    "active_pairs": 494,
+    "planned_blocks": 4446,
+    "complete": 2090,
+    "partial": 34,
+    "no_data": 82,
+    "pending": 2240
+  },
+  "paper": {
+    "snapshot": "2026-12-23T15:07:39Z",
+    "candles": 161,
+    "decisions": 18,
+    "settled": 18,
+    "pending": 0,
+    "orders_sent": 0
+  },
+  "feed": {
+    "planned_eligible": 46,
+    "on_time": 46,
+    "missing": 0,
+    "p95_seconds": 15.202,
+    "candles": 141
+  },
+  "lab": {
+    "selected_tests": 427,
+    "passed": 427,
+    "independent_review": "pending"
+  },
+  "examples": {
+    "notional_pln": 50,
+    "round_trip_bps": [
+      10,
+      20
+    ],
+    "up": [
+      0.45,
+      0.4
+    ],
+    "down": [
+      -0.55,
+      -0.6
+    ],
+    "wait": [
+      0,
+      0
+    ],
+    "synthetic": true
+  },
+  "research": {
+    "historical_btc_2026_price_only": {
+      "positions": 30,
+      "net_pln": 1.84,
+      "stress_net_pln": 0.34
+    },
+    "historical_btc_2026_price_calendar": {
+      "positions": 38,
+      "net_pln": -2.63,
+      "stress_net_pln": -4.53
+    },
+    "status": "edge_not_confirmed"
+  }
+}
